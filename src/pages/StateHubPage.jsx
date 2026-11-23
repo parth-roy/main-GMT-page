@@ -111,6 +111,47 @@ const states = {
       {label: "FMCG Logistics", slug: "/industries/fmcg-logistics/west-bengal"},
       {label: "Enterprise Logistics", slug: "/enterprise"}
     ]
+  },
+  "karnataka": {
+    canonical: "/karnataka",
+    title: "Goods Transport, Truck Booking & Logistics in Karnataka | GoMyTruck",
+    description: "Book commercial trucks and mini trucks across Karnataka — Bengaluru, Peenya, Hoskote, Bidadi, Narasapura, Mangaluru Port, Hubballi, Belagavi, Ballari. Transparent pricing, no brokers.",
+    eyebrow: "Karnataka State Logistics Hub",
+    h1: "Goods Transport & Commercial Truck Booking Across Karnataka",
+    intro: "Karnataka is South India's industrial, tech, and logistics powerhouse, spanning from the high-tech manufacturing and 3PL warehousing belts of Bengaluru-Hoskote-Narasapura, through the heavy automotive and foundry clusters of Bidadi and Belagavi, to the maritime export gateway of New Mangalore Port and the steel capital of Ballari. GoMyTruck provides verified truck booking, enterprise FTL freight, and intra-city mini truck hire across all 31 districts of Karnataka with zero middleman margins.",
+    stateKeyFact: "Karnataka generates over ₹4.5 lakh crore in annual freight movement across electronics, automotive, steel, coffee, and agricultural mandis. GoMyTruck's direct digital marketplace delivers on-demand truck matching, upfront per-km pricing, and complete GST GTA compliance across all Karnataka highway corridors.",
+    industrialHubs: [
+      {name: "Peenya Industrial Area", tagline: "South Asia's largest MSME engineering hub", slug: "/karnataka/transport/tata-ace-hire-in-peenya"},
+      {name: "Bommasandra & Jigani", tagline: "Biotech, granite & auto ancillary corridor", slug: "/karnataka/transport/bolero-pickup-in-bommasandra"},
+      {name: "Bidadi KIADB", tagline: "Automotive mega park (Toyota cluster)", slug: "/karnataka/transport/14ft-truck-rental-in-bidadi"},
+      {name: "Hoskote & Malur", tagline: "3PL warehousing & e-commerce fulfillment", slug: "/karnataka/transport/32ft-container-truck-in-hoskote"},
+      {name: "Narasapura KIADB", tagline: "Electronics (EMS) & mobile assembly belt", slug: "/karnataka/transport/32ft-container-truck-in-narasapura"},
+      {name: "Nelamangala Hub", tagline: "Cross-docking gateway to North Karnataka", slug: "/karnataka/transport/14ft-truck-rental-in-nelamangala"},
+      {name: "New Mangalore Port (NMPT)", tagline: "Karnataka's deep-water sea export gate", slug: "/karnataka/transport/40ft-trailer-in-mangalore-port"},
+      {name: "Whitefield ICD", tagline: "CONCOR container depot & EPIP tech park", slug: "/karnataka/transport/32ft-container-truck-in-whitefield"},
+      {name: "Hubballi Tarihal", tagline: "North Karnataka central freight capital", slug: "/karnataka/transport/20ft-truck-in-hubballi"},
+      {name: "Belagavi Udyambag", tagline: "Foundry castings & precision machining", slug: "/karnataka/transport/20ft-truck-in-belagavi"},
+      {name: "Toranagallu (Ballari)", tagline: "JSW Vijayanagar steel manufacturing complex", slug: "/karnataka/transport/40ft-trailer-in-ballari"},
+      {name: "Yeshwanthpur APMC", tagline: "Karnataka's largest food grain wholesale mandi", slug: "/karnataka/transport/bolero-pickup-in-yeshwanthpur-apmc"}
+    ],
+    keyRoutes: [
+      {label: "Bengaluru → Hubballi-Dharwad", desc: "410 km • NH-48 Golden Quadrilateral", slug: "/karnataka/corridors/bengaluru-to-hubballi"},
+      {label: "Bengaluru → Mangaluru Port", desc: "350 km • NH-75 Shiradi Ghat corridor", slug: "/karnataka/corridors/bengaluru-to-mangalore"},
+      {label: "Bengaluru → Belagavi", desc: "510 km • Heavy foundry corridor", slug: "/karnataka/corridors/bengaluru-to-belagavi"},
+      {label: "Bengaluru → Mysuru Expressway", desc: "145 km • 10-Lane NH-275 Express", slug: "/karnataka/corridors/bengaluru-to-mysuru"},
+      {label: "Bengaluru → Ballari (JSW Steel)", desc: "315 km • Heavy steel corridor", slug: "/karnataka/corridors/bengaluru-to-ballari"},
+      {label: "Mangaluru Port → Bengaluru Return", desc: "Port import & container linehaul", slug: "/karnataka/corridors/mangalore-to-bengaluru"}
+    ],
+    industries: [
+      {label: "Aerospace & Defense — Bengaluru Devanahalli", slug: "/karnataka/industries/aerospace-defense-logistics"},
+      {label: "Electronics & EMS — Narasapura / Vemagal", slug: "/karnataka/industries/electronics-semiconductor-logistics"},
+      {label: "Automotive & Heavy Eng — Bidadi / Belagavi", slug: "/karnataka/industries/automotive-heavy-engineering-logistics"},
+      {label: "Steel Coils & Mining — Ballari / Toranagallu", slug: "/karnataka/industries/steel-iron-ore-logistics"},
+      {label: "Cement & Clinker — Kalaburagi / Sedam", slug: "/karnataka/industries/cement-clinker-bulk-logistics"},
+      {label: "Coffee & Spices — Malnad / NMPT Port", slug: "/karnataka/industries/coffee-plantation-spices-logistics"},
+      {label: "Agro Mandi & Byadgi Chilli — Haveri / APMC", slug: "/karnataka/industries/apmc-mandi-perishables-logistics"},
+      {label: "Household Shifting (B2C) — HSR / Whitefield", slug: "/packers-and-movers"}
+    ]
   }
 };
 

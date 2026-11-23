@@ -55,6 +55,9 @@ const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage"))
 const VehicleTypePage = lazy(() => import("./pages/VehicleTypePage"))
 const IndustryLogisticsPage = lazy(() => import("./pages/IndustryLogisticsPage"))
 const StateHubPage = lazy(() => import("./pages/StateHubPage"))
+const KarnatakaCorridorPage = lazy(() => import("./pages/karnataka/KarnatakaCorridorPage"))
+const KarnatakaProgrammaticComboPage = lazy(() => import("./pages/karnataka/KarnatakaProgrammaticComboPage"))
+const KarnatakaFreightRateCalculatorPage = lazy(() => import("./pages/karnataka/KarnatakaFreightRateCalculatorPage"))
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"))
 const FreightRateIndexPage = lazy(() => import("./pages/FreightRateIndexPage"))
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"))
@@ -252,6 +255,13 @@ export default function App() {
             <Route path="/odisha" element={<StateHubPage stateKey="odisha" />} />
             <Route path="/bihar" element={<StateHubPage stateKey="bihar" />} />
             <Route path="/assam-northeast" element={<StateHubPage stateKey="assam-northeast" />} />
+
+            {/* KARNATAKA STATE LOGISTICS EXPANSION */}
+            <Route path="/karnataka" element={<StateHubPage stateKey="karnataka" />} />
+            <Route path="/karnataka/corridors/:corridorSlug" element={<KarnatakaCorridorPage />} />
+            <Route path="/karnataka/transport/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
+            <Route path="/karnataka/industries/:comboSlug" element={<KarnatakaProgrammaticComboPage />} />
+            <Route path="/karnataka/calculators/freight-rate-calculator" element={<KarnatakaFreightRateCalculatorPage />} />
 
             {/* NEW PHASE 1 CITY HUBS */}
             <Route path="/dankuni" element={<LocalSeoPage pageKey="dankuni" />} />

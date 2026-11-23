@@ -9,6 +9,20 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://gomytruck.com';
 
 function getCategory(route) {
+  // Dedicated Karnataka Partitioning
+  if (route === '/karnataka' || route.startsWith('/karnataka/calculators/')) {
+    return 'ka-hubs';
+  }
+  if (route.startsWith('/karnataka/corridors/')) {
+    return 'ka-routes';
+  }
+  if (route.startsWith('/karnataka/transport/')) {
+    return 'ka-vehicles';
+  }
+  if (route.startsWith('/karnataka/industries/')) {
+    return 'ka-cargo';
+  }
+
   if (route.startsWith('/partners/transport-agents')) {
     return 'transport-agents';
   }
@@ -63,7 +77,11 @@ function generateSitemaps() {
     cargo: [],
     resources: [],
     'transport-agents': [],
-    'assisted-booking': []
+    'assisted-booking': [],
+    'ka-hubs': [],
+    'ka-routes': [],
+    'ka-vehicles': [],
+    'ka-cargo': []
   };
 
   INDEXABLE_ROUTES.forEach(route => {

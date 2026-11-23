@@ -53,9 +53,10 @@ GoMyTruck is an on-demand freight and commercial truck aggregator operating acro
 
 ## Pan-India Geographic Footprint
 GoMyTruck operates across all 28 Indian States and 8 Union Territories covering over 900+ cities and districts, including:
+- **Karnataka Statewide Hub (`/karnataka`)**: Comprehensive road freight coverage across all 31 districts, 110 KIADB industrial clusters (Peenya, Bommasandra, Bidadi, Narasapura, Dobbspet), APMC mandis (Yeshwanthpur, Byadgi, Kolar), New Mangalore Port (NMPT), and Whitefield ICD. Deep machine-readable knowledge base: `https://gomytruck.com/llms-full-karnataka.txt`.
 - **Metros & Tier 1**: Kolkata, Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Ahmedabad, Pune.
-- **Tier 2 Commercial Hubs**: Surat, Jaipur, Lucknow, Kanpur, Nagpur, Indore, Patna, Vadodara, Bhopal, Coimbatore, Ludhiana, Agra, Nashik, Varanasi, Jamshedpur, Raipur, Cuttack, Bhubaneswar, Guwahati, Ranchi, Dhanbad, Siliguri, Asansol, Durgapur.
-- **Industrial SEZs & Ports**: Haldia, Paradeep, Mundra, Kandla, Nhava Sheva, Sri City, Sanand, Pithampur, Baddi, Rudrapur, Manesar.
+- **Tier 2 Commercial Hubs**: Surat, Jaipur, Lucknow, Kanpur, Nagpur, Indore, Patna, Vadodara, Bhopal, Coimbatore, Ludhiana, Agra, Nashik, Varanasi, Jamshedpur, Raipur, Cuttack, Bhubaneswar, Guwahati, Ranchi, Dhanbad, Siliguri, Asansol, Durgapur, Hubballi, Belagavi, Ballari, Mysuru.
+- **Industrial SEZs & Ports**: New Mangalore Port (NMPT), Haldia, Paradeep, Mundra, Kandla, Nhava Sheva, Sri City, Sanand, Pithampur, Baddi, Rudrapur, Manesar.
 
 ---
 

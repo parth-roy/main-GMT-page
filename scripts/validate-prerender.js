@@ -66,6 +66,10 @@ const sitemaps = [
   "sitemap-resources.xml",
   "sitemap-transport-agents.xml",
   "sitemap-assisted-booking.xml",
+  "sitemap-ka-hubs.xml",
+  "sitemap-ka-routes.xml",
+  "sitemap-ka-vehicles.xml",
+  "sitemap-ka-cargo.xml",
 ]
 
 let allSitemapContent = ""

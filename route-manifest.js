@@ -2,6 +2,8 @@ import { SEO_CITIES } from './src/lib/cities.js';
 import { ALL_SEO_VEHICLES } from './src/lib/vehicles.js';
 import { POPULAR_CORRIDORS } from './src/lib/corridors.js';
 import { ALL_CARGO_TYPES } from './src/lib/cargoTypes.js';
+import { KARNATAKA_CORRIDORS } from './src/lib/karnatakaCorridors.js';
+import { KARNATAKA_FREIGHT_HUBS, KARNATAKA_INDUSTRIES } from './src/lib/karnatakaFreightData.js';
 
 export const INDEXABLE_ROUTES = [
   "/",
@@ -60,7 +62,7 @@ export const INDEXABLE_ROUTES = [
   // --- PHASE 2 ROUTES ---
   "/cuttack", "/bhubaneswar", "/guwahati", "/patna", "/ranchi", "/dhanbad", "/bardhaman", "/dumdum-barasat", "/paradeep", "/krishnanagar",
   "/routes/kolkata-to-delhi", "/routes/kolkata-to-mumbai", "/routes/kolkata-to-hyderabad", "/routes/kolkata-to-bangalore", "/routes/kolkata-to-chennai", "/routes/kolkata-to-paradeep", "/routes/guwahati-to-kolkata", "/routes/cuttack-to-kolkata",
-  "/west-bengal", "/odisha", "/bihar", "/assam-northeast",
+  "/west-bengal", "/odisha", "/bihar", "/assam-northeast", "/karnataka",
   "/resources/gst-for-goods-transport-agency", "/resources/e-way-bill-guide", "/resources/gst-rcm-transporters", "/resources/ftl-vs-ptl", "/resources/motor-vehicle-aggregator-guidelines-2025",
   "/industries/coal-logistics/dhanbad", "/industries/tea-logistics/siliguri", "/industries/textile-logistics/kolkata", "/industries/ecommerce-logistics/kolkata", "/industries/construction-logistics/west-bengal",
 
@@ -488,6 +490,28 @@ SEO_CITIES.forEach(city => {
 addRoute('/services/assisted-truck-booking');
 SEO_CITIES.forEach(city => {
   addRoute(`/services/assisted-truck-booking/${city.slug}`);
+});
+
+// --- PILLAR 5: KARNATAKA STATEWIDE FREIGHT & CORRIDOR PROGRAMMATIC ENGINE ---
+addRoute('/karnataka');
+addRoute('/karnataka/calculators/freight-rate-calculator');
+
+// Karnataka High-Traffic Corridors
+KARNATAKA_CORRIDORS.forEach(c => {
+  addRoute(`/karnataka/corridors/${c.slug}`);
+});
+
+// Karnataka Industrial Verticals
+KARNATAKA_INDUSTRIES.forEach(ind => {
+  addRoute(`/karnataka/industries/${ind.slug}`);
+});
+
+// Karnataka Programmatic Combos (Vehicle x Hub)
+const topKaVehicles = ['tata-ace', 'bolero-pickup', '14ft-truck', '20ft-truck', '32ft-container', '40ft-trailer'];
+KARNATAKA_FREIGHT_HUBS.forEach(hub => {
+  topKaVehicles.forEach(vSlug => {
+    addRoute(`/karnataka/transport/${vSlug}-in-${hub.slug}`);
+  });
 });
 
 export const NOINDEX_ROUTES = ["/delete-account", "/agent/loads", "/agent/post", "/agent/track", "/agent/wallet", "/agent/profile"]
