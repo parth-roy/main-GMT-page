@@ -182,37 +182,59 @@ export default function DriverOnboardingPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setErrorMessage("");
+    if (status === "error") {
+      setStatus("idle");
+    }
+
+    const failValidation = (msg) => {
+      setStatus("error");
+      setErrorMessage(msg);
+      window.scrollTo({ top: 350, behavior: "smooth" });
+    };
 
     if (!formData.name || formData.name.trim().length < 2) {
-      setErrorMessage("Please enter your full name.");
-      window.scrollTo({ top: 350, behavior: "smooth" });
+      failValidation("Please enter your full name.");
       return;
     }
 
     const cleanPhone = formData.phone.replace(/\D/g, "");
     if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-      setErrorMessage("Please enter a valid 10-digit Indian mobile number.");
-      window.scrollTo({ top: 350, behavior: "smooth" });
+      failValidation("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
     if (!formData.vehicleType) {
-      setErrorMessage("Please select your vehicle type.");
+      failValidation("Please select your vehicle type.");
       return;
     }
 
     if (!formData.vehicleNumber || formData.vehicleNumber.trim().length < 4) {
-      setErrorMessage("Please enter your vehicle registration number.");
+      failValidation("Please enter your vehicle registration number.");
       return;
     }
 
     if (!formData.aadharNumber || formData.aadharNumber.trim().length < 10) {
-      setErrorMessage("Please enter your 12-digit Aadhar number.");
+      failValidation("Please enter your 12-digit Aadhar number.");
       return;
     }
 
     if (!formData.dlNumber || formData.dlNumber.trim().length < 5) {
-      setErrorMessage("Please enter your Driving License number.");
+      failValidation("Please enter your Driving License number.");
+      return;
+    }
+
+    if (!files.aadharFront) {
+      failValidation("Please upload your Aadhar Card (Front) document.");
+      return;
+    }
+
+    if (!files.dlFront) {
+      failValidation("Please upload your Driving License (Front) document.");
+      return;
+    }
+
+    if (!files.rcBook) {
+      failValidation("Please upload your Vehicle RC Book document.");
       return;
     }
 
@@ -796,17 +818,27 @@ export default function DriverOnboardingPage() {
               </div>
 
               {[
-                { label: "Profile Photo", name: "profilePhoto" },
-                { label: "Aadhar Front", name: "aadharFront" },
-                { label: "Aadhar Back", name: "aadharBack" },
-                { label: "DL Front", name: "dlFront" },
-                { label: "DL Back", name: "dlBack" },
-                { label: "RC Book", name: "rcBook" },
-                { label: "Insurance", name: "insurance" }
+                { label: "Profile Photo", name: "profilePhoto", required: false },
+                { label: "Aadhar Front", name: "aadharFront", required: true },
+                { label: "Aadhar Back", name: "aadharBack", required: false },
+                { label: "DL Front", name: "dlFront", required: true },
+                { label: "DL Back", name: "dlBack", required: false },
+                { label: "RC Book", name: "rcBook", required: true },
+                { label: "Insurance", name: "insurance", required: false }
               ].map((field) => (
                 <div key={field.name} className="col-span-1">
-                  <label className="block text-sm font-medium text-gray-700 mb-1">{field.label}</label>
-                  <input type="file" name={field.name} onChange={handleFileChange} className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-gray-300 rounded-md p-1" accept="image/*,.pdf" />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    {field.label}
+                    {field.required && <span className="text-red-500 ml-0.5">*</span>}
+                  </label>
+                  <input
+                    type="file"
+                    name={field.name}
+                    required={field.required}
+                    onChange={handleFileChange}
+                    className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-gray-300 rounded-md p-1"
+                    accept="image/*,.pdf"
+                  />
                 </div>
               ))}
             </div>
