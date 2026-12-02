@@ -9,6 +9,7 @@ import {
   BadgeCheck,
 } from 'lucide-react';
 import SEOHead from '../seo/SEOHead';
+import { OFFICE_POSTAL_ADDRESS_SCHEMAS } from '../constants/offices';
 
 /* ─────────────────────────── JSON-LD ─────────────────────────── */
 const jsonLd = [
@@ -22,14 +23,7 @@ const jsonLd = [
       url: 'https://gomytruck.com',
       telephone: '+916291957542',
       email: 'admin@gomytruck.com',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Chiriyamore, Barrackpore',
-        addressLocality: 'North 24 Parganas',
-        addressRegion: 'West Bengal',
-        postalCode: '700120',
-        addressCountry: 'IN',
-      },
+      address: OFFICE_POSTAL_ADDRESS_SCHEMAS,
     },
     areaServed: {
       '@type': 'City',

@@ -47,7 +47,8 @@ export default function PartnerTermsPage() {
             <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">Contact</h2>
             <p>
               Fleet Onboarding Support: fleet@gomytruck.com<br/>
-              Registered Office: Barrackpore, Kolkata
+              <strong>West Bengal Office (Registered HQ):</strong> Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+              <strong>Karnataka Office (Bengaluru):</strong> No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102
             </p>
           </div>
         </div>

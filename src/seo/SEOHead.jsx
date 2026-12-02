@@ -1,5 +1,6 @@
 import React from "react"
 import { Helmet } from "react-helmet-async"
+import { OFFICE_POSTAL_ADDRESS_SCHEMAS } from "../constants/offices"
 
 /**
  * SEOHead — Reusable per-page SEO component for GoMyTruck.
@@ -62,16 +63,11 @@ const DEFAULT_GLOBAL_SCHEMA = {
         "Howrah",
         "Salt Lake",
         "New Town",
-        "West Bengal"
+        "West Bengal",
+        "Bengaluru",
+        "Karnataka"
       ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Chiriyamore",
-        "addressLocality": "Barrackpore",
-        "addressRegion": "West Bengal",
-        "postalCode": "700120",
-        "addressCountry": "IN"
-      },
+      "address": OFFICE_POSTAL_ADDRESS_SCHEMAS,
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": 22.7667,

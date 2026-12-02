@@ -83,15 +83,32 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* HQ / Address */}
+        {/* HQ / Offices */}
         <section className="py-20 bg-slate-100 border-y border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 text-center">
+          <div className="max-w-5xl mx-auto px-4 text-center">
             <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
               <img src="/google-maps-icon.webp" alt="Location" width={28} height={28} className="w-7 h-7 object-contain" />
             </div>
-            <h2 className="text-3xl font-display font-bold text-slate-900 mb-4">Our Headquarters</h2>
-            <p className="text-lg text-slate-600 mb-2"><strong>Parther Technologies Pvt. Ltd.</strong></p>
-            <p className="text-slate-500">Chiriyamore, Barrackpore, North 24 Parganas, West Bengal 700120, India</p>
+            <h2 className="text-3xl font-display font-bold text-slate-900 mb-2">Our Offices</h2>
+            <p className="text-lg text-slate-600 mb-8"><strong>Parther Technologies Pvt. Ltd.</strong></p>
+            <div className="grid md:grid-cols-2 gap-6 text-left">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 mb-3">
+                  West Bengal Office (Registered HQ)
+                </span>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                </p>
+              </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 mb-3">
+                  Karnataka Office (Bengaluru)
+                </span>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

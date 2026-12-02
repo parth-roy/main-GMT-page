@@ -11,6 +11,7 @@ import { ALL_SEO_VEHICLES } from '../lib/vehicles';
 import GovtIntegrationsBar from '../components/trust/GovtIntegrationsBar';
 import FlatFeeVsCommissionCalc from '../components/calculator/FlatFeeVsCommissionCalc';
 import Guarantee48hBadge from '../components/trust/Guarantee48hBadge';
+import { OFFICE_POSTAL_ADDRESS_SCHEMAS } from '../constants/offices';
 
 const homeSchema = [
   {
@@ -21,7 +22,7 @@ const homeSchema = [
     "url": "https://gomytruck.com",
     "logo": "https://gomytruck.com/go-my-truck-logo.png",
     "contactPoint": { "@type": "ContactPoint", "telephone": "+91-6291957542", "contactType": "customer support" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Barrackpore", "addressRegion": "West Bengal", "addressCountry": "IN" }
+    "address": OFFICE_POSTAL_ADDRESS_SCHEMAS
   },
   {
     "@context": "https://schema.org",

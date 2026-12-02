@@ -92,10 +92,10 @@ export default function Footer({ onScrollToSection }) {
               </div>
             </div>
 
-            {/* Company Description with WB Local SEO signals */}
+            {/* Company Description with WB & KA Local SEO signals */}
             <p className="text-gray-400 text-xs leading-relaxed max-w-xs">
               A digital marketplace for truck booking, goods transport and linked logistics services.
-              Headquartered in <strong className="text-gray-300">Barrackpore, West Bengal</strong>. Route and vehicle availability are confirmed during booking.
+              Operating from <strong className="text-gray-300">West Bengal (Barrackpore)</strong> and <strong className="text-gray-300">Karnataka (Bengaluru)</strong>. Route and vehicle availability are confirmed during booking.
             </p>
 
             <div className="border-t border-dashed border-gray-700 w-full max-w-[200px]"></div>
@@ -234,12 +234,28 @@ export default function Footer({ onScrollToSection }) {
 
         {/* Bottom Footer Section */}
         <div className="pt-8 border-t border-[#222222] text-left">
-          <div className="space-y-1.5 text-gray-500 text-[11px] leading-relaxed max-w-4xl">
-            <h4 className="text-gray-300 font-bold text-xs mb-3">Registered Office:</h4>
-            <p>© 2026 Parther Technologies Private Limited (GoMyTruck)</p>
-            <p>Chiriyamore, Barrackpore, North 24 Parganas, West Bengal, 700120, India</p>
-            <p className="mt-3 text-gray-400 font-medium">Email: <a href="mailto:admin@gomytruck.com" className="hover:text-gray-300 transition-colors">admin@gomytruck.com</a></p>
-            <p className="mt-2 text-gray-600">
+          <div className="space-y-3 text-gray-500 text-[11px] leading-relaxed max-w-5xl">
+            <h4 className="text-gray-200 font-bold text-xs">Our Offices — Parther Technologies Private Limited (GoMyTruck):</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <div className="rounded-lg border border-gray-800 bg-[#141414] p-3">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-400 mb-1">
+                  West Bengal Office (Registered HQ)
+                </span>
+                <p className="text-gray-400">
+                  Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                </p>
+              </div>
+              <div className="rounded-lg border border-gray-800 bg-[#141414] p-3">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-400 mb-1">
+                  Karnataka Office (Bengaluru)
+                </span>
+                <p className="text-gray-400">
+                  No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
+                </p>
+              </div>
+            </div>
+            <p className="pt-1 text-gray-400 font-medium">Email: <a href="mailto:admin@gomytruck.com" className="hover:text-gray-300 transition-colors">admin@gomytruck.com</a></p>
+            <p className="text-gray-600">
               GoMyTruck connects customers with independent logistics partners. Coverage, assignment, price and service scope are confirmed for each booking.
             </p>
           </div>

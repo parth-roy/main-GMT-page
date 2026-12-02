@@ -55,7 +55,8 @@ export default function TermsPage() {
             <p>
               If you have any questions regarding these terms, please contact us at:<br/>
               <strong>Parther Technologies Pvt. Ltd.</strong><br/>
-              Barrackpore, Kolkata, West Bengal<br/>
+              <strong>West Bengal Office (Registered HQ):</strong> Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+              <strong>Karnataka Office (Bengaluru):</strong> No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102<br/>
               Support Email: support@gomytruck.com
             </p>
           </div>

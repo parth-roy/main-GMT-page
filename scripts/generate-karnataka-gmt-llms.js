@@ -33,6 +33,8 @@ w('> State Logistics Hub: https://gomytruck.com/karnataka');
 w('> Customer Support / Regional Freight Desk: +91-6291957542');
 w('> WhatsApp Support Desk: https://wa.me/919331488999');
 w('> Official Tagline: "Aasaan zariya, transport ka"');
+w('> West Bengal Office (Registered HQ): Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India');
+w('> Karnataka Office (Bengaluru Hub): No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India');
 w('> Operating Model: Direct Digital Freight Marketplace (Zero Middleman Commission, 25% Advance Lock, Loading OTP Verification)');
 w('> Statutory Classification: Goods Transport Agency (GTA) under GST Act Section 9(3) Reverse Charge Mechanism (5% RCM)');
 w('');

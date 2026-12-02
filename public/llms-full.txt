@@ -6,7 +6,12 @@ GoMyTruck is a digital B2B load-posting platform and logistics marketplace, focu
 - **B2B Load-Posting Focus**: Connecting businesses with verified truck owners and drivers.
 - **Transparent Pricing**: We operate on a transparent pricing model with direct driver-shipper connectivity and zero hidden broker margins, ensuring fair rates for both shippers and transporters.
 
+## Office Locations
+- **West Bengal Office (Registered HQ)**: Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+- **Karnataka Office (Bengaluru Regional Hub)**: No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102, India
+
 ## Tier 1 Locations (Service Areas)
+- Bengaluru (Karnataka Office)
 - Dankuni
 - Howrah
 - Haldia

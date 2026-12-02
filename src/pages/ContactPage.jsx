@@ -20,14 +20,27 @@ const localBusinessSchema = {
   telephone: '+916291957542',
   email: 'admin@gomytruck.com',
   url: 'https://gomytruck.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Chiriyamore, Barrackpore',
-    addressLocality: 'North 24 Parganas',
-    addressRegion: 'West Bengal',
-    postalCode: '700120',
-    addressCountry: 'IN',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      name: 'West Bengal Office (Registered HQ)',
+      streetAddress: 'Chiriyamore, Barrackpore',
+      addressLocality: 'North 24 Parganas',
+      addressRegion: 'West Bengal',
+      postalCode: '700120',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      name: 'Karnataka Office (Bengaluru)',
+      streetAddress: 'No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout',
+      addressLocality: 'Bengaluru',
+      addressRegion: 'Karnataka',
+      postalCode: '560102',
+      addressCountry: 'IN',
+    },
+  ],
+  areaServed: ['West Bengal', 'Karnataka', 'Bengaluru', 'India'],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -266,23 +279,36 @@ export default function ContactPage() {
             <div className="absolute bottom-0 left-0 w-40 h-40 rounded-full bg-green-500/15 blur-3xl pointer-events-none" />
 
             <div className="relative z-10">
-              <h2 className="text-2xl font-bold mb-1">Our Office</h2>
-              <p className="text-slate-400 text-sm">Come visit us or drop a letter</p>
+              <h2 className="text-2xl font-bold mb-1">Our Offices</h2>
+              <p className="text-slate-400 text-sm">Visit our West Bengal or Karnataka office</p>
             </div>
 
-            {/* Address */}
+            {/* West Bengal & Karnataka Office Addresses */}
             <div className="relative z-10 flex items-start gap-4">
               <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-600/20 border border-brand-500/30 flex items-center justify-center">
                 <img src="/google-maps-icon.webp" alt="Location" width={20} height={20} className="w-5 h-5 object-contain" />
               </div>
-              <div>
-                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">Address</p>
-                <address className="not-italic text-slate-200 leading-relaxed text-sm">
-                  Chiriyamore, Barrackpore<br />
-                  North 24 Parganas<br />
-                  West Bengal – 700120<br />
-                  India
-                </address>
+              <div className="space-y-4">
+                <div>
+                  <span className="inline-block text-[11px] text-orange-300 font-bold uppercase tracking-wider bg-orange-500/10 border border-orange-400/30 rounded-full px-2.5 py-0.5 mb-1.5">
+                    West Bengal Office (Registered HQ)
+                  </span>
+                  <address className="not-italic text-slate-200 leading-relaxed text-sm">
+                    Chiriyamore, Barrackpore<br />
+                    North 24 Parganas<br />
+                    West Bengal – 700120, India
+                  </address>
+                </div>
+                <div className="pt-3 border-t border-slate-800">
+                  <span className="inline-block text-[11px] text-emerald-300 font-bold uppercase tracking-wider bg-emerald-500/10 border border-emerald-400/30 rounded-full px-2.5 py-0.5 mb-1.5">
+                    Karnataka Office (Bengaluru)
+                  </span>
+                  <address className="not-italic text-slate-200 leading-relaxed text-sm">
+                    No. 2, 3rd Floor, Khata No. 41/2, Near Service Road,<br />
+                    Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout,<br />
+                    Bengaluru, Karnataka – 560102, India
+                  </address>
+                </div>
               </div>
             </div>
 
