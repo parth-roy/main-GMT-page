@@ -179,12 +179,15 @@ export default function TransportAgentCityPage() {
     }
   ];
 
+  const isActiveSupplyCity = isNational || ["West Bengal", "Karnataka"].includes(stateName);
+
   return (
     <>
       <SEOHead
         title={`Transport Agent in ${cityName} | Earn Up to 1–5% Commission on Completed Trips - GoMyTruck`}
         description={`Become a verified GoMyTruck Transport Agent in ${cityName}. Connect confirmed drivers with customer loads and earn up to 1–5% commission on every successful trip completion with zero investment.`}
         canonical={canonicalPath}
+        noIndex={!isActiveSupplyCity}
         keywords={`transport agent ${cityName}, truck commission agent ${cityName}, freight booking agent ${cityName}, transport broker ${cityName}, logistics agent ${cityName}, become transport coordinator ${cityName}, truck agent commission ${cityName}, GoMyTruck partner agent`}
         jsonLd={jsonLd}
       />
@@ -246,11 +249,11 @@ export default function TransportAgentCityPage() {
                     <span>Existing Agent Login →</span>
                   </button>
                   <a
-                    href="tel:6291957542"
+                    href="tel:+919331488999"
                     className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors"
                   >
                     <PhoneCall size={16} className="text-green-600" />
-                    <span>Support: 6291957542</span>
+                    <span>Support: +91 93314 88999</span>
                   </a>
                 </div>
 

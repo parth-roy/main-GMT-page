@@ -36,7 +36,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/tata-ace.webp",  
     vehicle: "Tata Ace (750 kg)", 
     baseRate: "₹600 Base",
-    leadCount: "23k+ Drivers",
     payload: "750 kg"
   },
   { 
@@ -45,7 +44,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/bolero-pickup.webp",  
     vehicle: "Mahindra Bolero Pickup (1.5 Ton)", 
     baseRate: "₹850 Base",
-    leadCount: "8k+ Drivers",
     payload: "1.5 Ton"
   },
   { 
@@ -54,7 +52,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/ashok-leyland-dost.webp",  
     vehicle: "Ashok Leyland Dost (1.25 Ton)", 
     baseRate: "₹800 Base",
-    leadCount: "2k+ Drivers",
     payload: "1.25 Ton"
   },
   { 
@@ -63,7 +60,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/tata-intra.webp",  
     vehicle: "Tata Intra V30/V50 (1.3 Ton)", 
     baseRate: "₹800 Base",
-    leadCount: "500+ Drivers",
     payload: "1.3 Ton"
   },
   { 
@@ -72,7 +68,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/mahindra-jeeto.webp",  
     vehicle: "Mahindra Jeeto (600 kg)", 
     baseRate: "₹550 Base",
-    leadCount: "Verified",
     payload: "600 kg"
   },
   { 
@@ -81,7 +76,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/three-wheeler.webp",  
     vehicle: "3-Wheeler Commercial Cargo (500 kg)", 
     baseRate: "₹450 Base",
-    leadCount: "Verified",
     payload: "500 kg"
   },
   { 
@@ -90,7 +84,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/mini-van.webp",  
     vehicle: "Mini Closed Delivery Van (800 kg)", 
     baseRate: "₹700 Base",
-    leadCount: "Verified",
     payload: "800 kg"
   },
   { 
@@ -99,7 +92,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/open/14ft-4ton.webp",  
     vehicle: "14 Feet Eicher Truck (4-5 Ton)", 
     baseRate: "₹1,800 Base",
-    leadCount: "2.7k+ Drivers",
     payload: "4-5 Ton"
   },
   { 
@@ -108,7 +100,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/open/17ft-5ton.webp",  
     vehicle: "17 Feet Commercial Truck (7 Ton)", 
     baseRate: "₹2,400 Base",
-    leadCount: "Verified",
     payload: "7 Ton"
   },
   { 
@@ -117,7 +108,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/open/19ft-10ton.webp",  
     vehicle: "19 Feet Multi-Axle Truck (8-9 Ton)", 
     baseRate: "₹2,800 Base",
-    leadCount: "2.5k+ Drivers",
     payload: "8-9 Ton"
   },
   { 
@@ -126,7 +116,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/open/20ft-10ton.webp",  
     vehicle: "20 Feet Multi-Axle (10 Ton)", 
     baseRate: "₹3,200 Base",
-    leadCount: "5.5k+ Drivers",
     payload: "10 Ton"
   },
   { 
@@ -135,7 +124,6 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/container/32ft-18ton.webp",  
     vehicle: "32ft Multi-Axle Container (15-18 Ton)", 
     baseRate: "₹5,500 Base",
-    leadCount: "5k+ Drivers",
     payload: "15-18 Ton"
   },
   { 
@@ -144,251 +132,271 @@ const VEHICLE_CATEGORIES = [
     icon: "/vehicles/trailer/40ft-semi-trailer.webp",  
     vehicle: "40ft Semi / Flatbed Trailer (35 Ton)", 
     baseRate: "₹8,500 Base",
-    leadCount: "1.2k+ Drivers",
     payload: "35 Ton"
   },
 ];
 
+const VEHICLE_PARAM_ALIASES = {
+  "14ft-truck": "14ft",
+  "17ft-truck": "17ft",
+  "19ft-truck": "19ft",
+  "20ft-truck": "20ft",
+  "32ft-container": "32ft",
+  "bolero": "bolero-pickup",
+  "leyland-dost": "ashok-leyland-dost",
+  "mini-truck": "tata-ace",
+};
+
+function resolveCategoryFromParam(paramVehicle) {
+  if (!paramVehicle) return VEHICLE_CATEGORIES[0];
+  const raw = String(paramVehicle).toLowerCase().trim();
+  const normalized = VEHICLE_PARAM_ALIASES[raw] || raw;
+  return (
+    VEHICLE_CATEGORIES.find((c) => c.id === normalized) ||
+    VEHICLE_CATEGORIES.find((c) => c.label.toLowerCase().replace(/\s+/g, "-") === raw) ||
+    VEHICLE_CATEGORIES[0]
+  );
+}
+
 const TRUST_ITEMS = [
   { icon: BadgeCheck, text: "Commercial DL & RC Verified" },
-  { icon: Phone,      text: "10 Direct Numbers Instantly" },
-  { icon: Lock,       text: "Secure ₹99 One-Time Payment" },
-  { icon: Banknote,   text: "Save ₹500 to ₹2,000 in Broker Cut" },
+  { icon: Phone,      text: "Direct Driver Numbers Instantly" },
+  { icon: Lock,       text: "₹99 Flat (Incl. 18% GST)" },
+  { icon: Banknote,   text: "Avoid ₹500–₹2,000 Broker Cuts" },
   { icon: Shield,     text: "Zero Commission. Direct Negotiation." },
   { icon: Star,       text: "Location-Specific Drivers & Transporters" },
 ];
 
 const HOW_IT_WORKS = [
-  { step: "01", title: "Choose Vehicle & City", desc: "Select your commercial vehicle class and city from our 60+ operational freight hubs across India." },
-  { step: "02", title: "Pay Flat ₹99 via Razorpay", desc: "One-time flat fee via official Razorpay (UPI, Google Pay, PhonePe, Cards, NetBanking). Zero broker margin." },
-  { step: "03", title: "Direct WhatsApp & Call",  desc: "Instantly view all 10 unmasked driver phone numbers. Call or message on WhatsApp directly with 0% trip cut." },
+  { step: "01", title: "Choose Vehicle & City", desc: "Select your commercial vehicle class and active city freight hub across India." },
+  { step: "02", title: "Pay Flat ₹99 (Incl. GST)", desc: "One-time flat fee via official Razorpay (UPI, Google Pay, PhonePe, Cards, NetBanking). Zero broker margin." },
+  { step: "03", title: "Direct WhatsApp & Call",  desc: "Instantly view verified owner-driver phone numbers. Call or message on WhatsApp directly with 0% trip cut." },
 ];
 
-// ── THREE INTERNAL VALIDATIONS (LOCATION, AREA, VEHICLE) ─────────────────────
-const CITY_STATE_CODES = {
-  kolkata: "WB",
-  howrah: "WB",
-  barrackpore: "WB",
-  dankuni: "WB",
-  durgapur: "WB",
-  asansol: "WB",
-  siliguri: "WB",
-  haldia: "WB",
-  kharagpur: "WB",
-  malda: "WB",
-  burrabazar: "WB",
-  "new-delhi": "DL",
-  delhi: "DL",
-  gurugram: "HR",
-  manesar: "HR",
-  faridabad: "HR",
-  ghaziabad: "UP",
-  noida: "UP",
-  "greater-noida": "UP",
-  mumbai: "MH",
-  "navi-mumbai": "MH",
-  bhiwandi: "MH",
-  thane: "MH",
-  pune: "MH",
-  chakan: "MH",
-  nagpur: "MH",
-  ahmedabad: "GJ",
-  sanand: "GJ",
-  surat: "GJ",
-  vadodara: "GJ",
-  rajkot: "GJ",
-  bengaluru: "KA",
-  peenya: "KA",
-  chennai: "TN",
-  coimbatore: "TN",
-  hosur: "TN",
-  hyderabad: "TS",
-  medchal: "TS",
-  visakhapatnam: "AP",
-  vijayawada: "AP",
-  jaipur: "RJ",
-  indore: "MP",
-  bhopal: "MP",
-  lucknow: "UP",
-  kanpur: "UP",
-  agra: "UP",
-  ludhiana: "PB",
-  patna: "BR",
-  ranchi: "JH",
-  dhanbad: "JH",
-  jamshedpur: "JH",
-  bhubaneswar: "OD",
-  cuttack: "OD",
-  paradeep: "OD",
-  raipur: "CG",
-  guwahati: "AS",
-  kochi: "KL",
-};
-
-const CITY_AREAS_MAP = {
-  kolkata: ["Burrabazar Mandi", "Taratala Transport Hub", "Dhulagarh Truck Terminal", "Dankuni Freight Complex", "Dum Dum", "Salt Lake", "New Town", "Posta"],
-  howrah: ["Howrah Maidan", "Shibpur", "Santragachi", "Liluah", "Dhulagarh Industrial Park", "Jalan Complex"],
-  barrackpore: ["Titagarh", "Khardah", "Sodepur", "Naihati", "Shyamnagar", "Barrackpore Industrial Estate"],
-  dankuni: ["Dankuni Freight Complex", "Delhi Highway Junction", "Hooghly Corridor", "Chanditala"],
-  mumbai: ["Andheri MIDC", "APMC Vashi Market", "Taloja MIDC", "Bhiwandi Warehousing Hub", "Kurla West", "Bandra Kurla Complex"],
-  "navi-mumbai": ["TTC Industrial Area", "Mahape MIDC", "Turbhe", "Rabale", "APMC Market Vashi", "Taloja"],
-  pune: ["Chakan MIDC", "Bhosari Industrial Estate", "Hinjawadi Tech Park", "Hadapsar Industrial Estate", "Talawade"],
-  "new-delhi": ["Okhla Industrial Area", "Mayapuri", "Kirti Nagar", "Sanjay Gandhi Transport Nagar", "Narela", "Bawana"],
-  gurugram: ["Udyog Vihar", "Manesar Industrial Belt", "Pace City", "Sohna Road"],
-  noida: ["Sector 57-68 Industrial Belt", "Phase 2", "Noida Expressway", "Sector 83 Hosiery Complex"],
-  ahmedabad: ["Naroda GIDC", "Sanand Industrial Estate", "Changodar", "Vatva GIDC", "Odhav", "Sarkhej"],
-  surat: ["Sachin GIDC", "Pandesara GIDC", "Hazira Industrial Belt", "Katargam", "Udhna"],
-  bengaluru: ["Peenya Industrial Area", "Bommasandra", "Electronic City", "Whitefield", "Hoodi", "Yeshwanthpur"],
-  chennai: ["Ambattur Industrial Estate", "Guindy", "Sriperumbudur", "Oragadam", "Ennore Port Corridor"],
-  hyderabad: ["Sanath Nagar", "Autonagar", "Jeedimetla Industrial Area", "Kattedan", "Medchal", "Cherlapally"],
-  jaipur: ["Sitapura Industrial Area", "Vishwakarma Industrial Area (VKI)", "Mansarovar", "Bagru RIICO"],
-  lucknow: ["Transport Nagar", "Amausi Industrial Area", "Talkatora", "Chinhat"],
-  patna: ["Patliputra Industrial Area", "Didarganj", "Fatuha Industrial Area", "Anisabad"],
-  bhubaneswar: ["Mancheswar Industrial Estate", "Chandaka SEZ", "Rasulgarh", "Patia"],
-  guwahati: ["Paltan Bazar", "Beltola", "Amingaon Inland Container Depot", "ISBT Hub"],
-};
-
-/**
- * 3-Way Internal Validation Engine
- * 1. Location Validation (City & State resolution)
- * 2. Area Validation (Hyper-local industrial hubs / mandis)
- * 3. Vehicle Validation (Specs, payload capacity, fair market base rates)
- */
-function validateDirectContactQuery(cityObj, categoryObj) {
-  const citySlug = (cityObj?.slug || cityObj?.name?.toLowerCase().replace(/[\s_]+/g, "-") || "kolkata");
-  const cityName = cityObj?.name || (citySlug.charAt(0).toUpperCase() + citySlug.slice(1).replace(/-/g, " "));
-  const stateCode = CITY_STATE_CODES[citySlug] || "WB";
-
-  const cityAreas = CITY_AREAS_MAP[citySlug] || [
-    `${cityName} Transport Nagar`,
-    `${cityName} Industrial Area`,
-    `${cityName} Central Freight Depot`,
-    `${cityName} Highway Bypass`,
-    `${cityName} Logistics Park`,
-    `${cityName} Wholesale Mandi`
-  ];
-
-  const matchedCategory = VEHICLE_CATEGORIES.find(c => c.id === categoryObj?.id) || VEHICLE_CATEGORIES[0];
-
-  return {
-    cityName,
-    citySlug,
-    stateCode,
-    cityAreas,
-    category: matchedCategory,
-    isValid: true
-  };
+// Helper to extract only the outer 2 prefix/suffix digits and non-numeric mask bullets (zero phone digits in locked DOM)
+function getMaskedPhoneParts(phoneMasked) {
+  const cleanMask = String(phoneMasked || "98******00").replace(/\s+/g, "");
+  const prefix = /^\d{2}/.test(cleanMask) ? cleanMask.slice(0, 2) : "98";
+  const suffix = /\d{2}$/.test(cleanMask) ? cleanMask.slice(-2) : "**";
+  return { prefix, suffix, middle: "••••••" };
 }
 
-// Deterministic string hash for authentic category + city seeding
-function hashString(str) {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
+function DriverContactCard({
+  driver,
+  index,
+  fullNumber,
+  copiedId,
+  selectedCategoryLabel,
+  onCopy,
+  onUnlockClick,
+}) {
+  const isDriverUnlocked = Boolean(fullNumber);
+  const locationLabel = [driver.area, driver.city]
+    .filter((v, idx, arr) => v && arr.findIndex((x) => x.toLowerCase() === v.toLowerCase()) === idx)
+    .join(", ");
+
+  return (
+    <div
+      key={driver.id || index}
+      className={[
+        "relative overflow-hidden rounded-2xl p-3 sm:p-3.5 border-2 transition-all space-y-2.5",
+        isDriverUnlocked
+          ? "border-emerald-300 bg-gradient-to-b from-white via-emerald-50/10 to-emerald-50/20 shadow-[0_4px_12px_-2px_rgba(16,185,129,0.12)]"
+          : "border-amber-200/90 bg-gradient-to-b from-white via-white to-amber-50/20 shadow-[0_4px_14px_-2px_rgba(217,119,6,0.1),0_2px_4px_-1px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_-3px_rgba(217,119,6,0.16)] hover:border-amber-400/90",
+      ].join(" ")}
+    >
+      <div
+        className={`absolute inset-x-0 top-0 h-1 ${
+          isDriverUnlocked
+            ? "bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500"
+            : "bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500"
+        }`}
+      />
+
+      <div className="flex items-start justify-between gap-2.5 pt-0.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="relative shrink-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs ring-2 ring-white">
+              {driver.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </div>
+            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full" />
+          </div>
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <h4 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
+                {driver.name}
+              </h4>
+              <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs">
+                <BadgeCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                Verified DL &amp; RC
+              </span>
+            </div>
+
+            <p className="text-[11px] text-slate-600 font-semibold leading-snug">
+              {driver.vehicleType} · <span className="text-slate-500 font-normal">{driver.vehicleNumber}</span>
+            </p>
+
+            <div className="flex items-center gap-1 text-[10.5px] text-slate-500 font-medium leading-snug truncate">
+              <span className="text-amber-800 font-bold whitespace-nowrap">📍 {locationLabel || driver.city}</span>
+              {driver.experience && (
+                <>
+                  <span className="text-slate-300">·</span>
+                  <span className="text-slate-600 font-medium truncate">{driver.experience}</span>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-end gap-0.5 shrink-0">
+          {driver.rating ? (
+            <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
+              <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
+              <span className="font-black text-xs text-amber-950">{driver.rating}</span>
+            </div>
+          ) : (
+            <span className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-lg whitespace-nowrap">
+              DL &amp; RC Active
+            </span>
+          )}
+          {driver.trips ? (
+            <span className="text-[9.5px] font-bold text-slate-400 whitespace-nowrap">
+              {driver.trips}+ trips
+            </span>
+          ) : null}
+          <span className="font-black text-[10.5px] text-slate-800 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap mt-0.5">
+            {driver.price}
+          </span>
+        </div>
+      </div>
+
+      {isDriverUnlocked ? (
+        <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300 shadow-2xs flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-2xs shrink-0">
+              <Unlock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </div>
+            <div className="font-mono text-xs sm:text-sm font-black text-emerald-950 tracking-tight flex items-center gap-0.5">
+              <span className="text-emerald-700 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
+              <span>{fullNumber.length === 10 ? `${fullNumber.slice(0, 5)} ${fullNumber.slice(5)}` : fullNumber}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => onCopy(fullNumber, driver.id)}
+              className="p-1 rounded-md text-emerald-700 hover:text-emerald-950 hover:bg-emerald-100 transition-colors cursor-pointer"
+              title="Copy Phone Number"
+            >
+              {copiedId === driver.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <a
+              href={`tel:${fullNumber}`}
+              className="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
+            >
+              <Phone className="w-3 h-3" />
+              <span>Call</span>
+            </a>
+            <a
+              href={`https://wa.me/${fullNumber.replace(/\D/g, "")}?text=Hello%20${encodeURIComponent(driver.name)}%2C%20I%20got%20your%20number%20via%20GoMyTruck%20for%20${encodeURIComponent(selectedCategoryLabel)}%20transport.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 bg-green-600 hover:bg-green-700 text-white text-[11px] sm:text-xs font-black px-2 sm:px-2.5 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
+            >
+              <MessageSquare className="w-3 h-3" />
+              <span>WA</span>
+            </a>
+          </div>
+        </div>
+      ) : (
+        (() => {
+          const { prefix, suffix, middle } = getMaskedPhoneParts(driver.phoneMasked);
+          return (
+            <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-amber-50/90 via-orange-50/50 to-amber-100/70 border border-amber-200/90 shadow-2xs flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-2xs shrink-0">
+                  <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </div>
+                <div className="flex items-center font-mono text-xs sm:text-sm font-black text-slate-900 tracking-tight">
+                  <span className="text-slate-400 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
+                  <span className="text-slate-900 font-black">{prefix}</span>
+                  <span
+                    aria-hidden="true"
+                    className="mx-0.5 px-1 py-0.5 rounded select-none text-slate-500 font-mono tracking-widest bg-amber-100/70 pointer-events-none inline-block text-[11px] sm:text-xs"
+                  >
+                    {middle}
+                  </span>
+                  <span className="text-slate-900 font-black">{suffix}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onUnlockClick}
+                className="inline-flex items-center gap-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
+              >
+                <span>Unlock (₹99)</span>
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
+          );
+        })()
+      )}
+    </div>
+  );
+}
+
+function EmptyDriverSupplyNotice({ cityName, vehicleLabel, isLoading, onChangeCity }) {
+  if (isLoading) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-2 shadow-2xs">
+        <Loader2 className="w-6 h-6 text-amber-500 animate-spin mx-auto" />
+        <p className="text-sm font-bold text-slate-800">
+          Checking verified {vehicleLabel} partners in {cityName}...
+        </p>
+      </div>
+    );
   }
-  return Math.abs(hash);
-}
 
-const FIRST_NAMES = [
-  // North & Central
-  "Rajesh", "Satnam", "Gurpreet", "Harpreet", "Joginder", "Surender", "Devendra", "Rakesh", "Vikram", "Ashok",
-  "Manoj", "Sunil", "Dharmendra", "Pawan", "Mukesh", "Kuldeep", "Jitendra", "Pradeep", "Mahendra", "Balwinder",
-  // West (Gujarat & Maharashtra)
-  "Bhavesh", "Hitesh", "Nilesh", "Paresh", "Jignesh", "Chetan", "Sachin", "Ganesh", "Mangesh", "Nitin",
-  "Santosh", "Tushar", "Pravin", "Deepak", "Dilip", "Jagdish", "Kantilal", "Mansukh", "Popatbhai", "Valjibhai",
-  // East (Bengal, Bihar, Odisha, Assam)
-  "Subhashis", "Debabrata", "Prabir", "Tapan", "Sujit", "Joydeb", "Rony", "Samrat", "Mintu", "Pranab",
-  "Balaram", "Haradhan", "Tapas", "Bikash", "Somnath", "Niranjan", "Ashim", "Anup", "Bidhan", "Utpal",
-  // South (Karnataka, Tamil Nadu, Telangana, Andhra, Kerala)
-  "Manjunath", "Venkatesh", "Raghavendra", "Murthy", "Palanisamy", "Rajshekhar", "Shravan", "Selvan", "Karthik", "Senthil",
-  "Murugan", "Anand", "Suresh", "Naresh", "Mallesh", "Srinivas", "Ravi", "Nagaraju", "Apparao", "Subbarao",
-  // Transporter & Fleet Communities
-  "Imran", "Farooq", "Nasim", "Arif", "Shabbir", "Jameel", "Feroz", "Parvez", "Aslam", "Irfan"
-];
-
-const LAST_NAMES = [
-  // North & Central
-  "Singh", "Sharma", "Yadav", "Verma", "Gupta", "Chauhan", "Tomar", "Rajput", "Saini", "Tiwari", "Pandey", "Mishra", "Rawat", "Bisht", "Choudhary",
-  // West
-  "Patel", "Shah", "Joshi", "Desai", "Mehta", "Shinde", "More", "Patil", "Jadhav", "Pawar", "Gaikwad", "Kadam", "Solanki", "Makwana", "Vaghela",
-  // East
-  "Mondal", "Ghosh", "Das", "Roy", "Deka", "Mohanty", "Bhattacharya", "Shaw", "Sarkar", "Manna", "Jena", "Bag", "Swain", "Pal", "Sen", "Dutta", "Mahato",
-  // South
-  "Gowda", "Reddy", "Rao", "Naidu", "Mudaliar", "Kurup", "Pillai", "Menon", "Shetty", "Hegde", "Nadar", "Thevar", "Chettiar", "Nayak",
-  // Pan-Indian
-  "Ansari", "Khan", "Ali", "Sheikh", "Ahmed", "Qureshi"
-];
-
-const PREFIXES = ["98", "99", "97", "96", "94", "93", "91", "89", "88", "87", "86", "85", "80", "79", "78", "70", "63"];
-const RTO_SERIES = ["AA", "AB", "AC", "BA", "BC", "CA", "CB", "DA", "DB", "EA", "EB", "FA", "FB", "GA", "GB", "HA", "HB", "JA", "JB", "KA", "KB", "LA", "LB", "MA", "MB", "NA", "NB", "PA", "PB", "RA", "RB", "SA", "SB", "TA", "TB", "UA", "UB", "VA", "VB", "WA", "WB", "ZA", "ZB"];
-
-// Generate realistic verified commercial driver profiles uniquely seeded per Vehicle Category AND City
-function generateDynamicDrivers(validatedQuery) {
-  const { cityName, citySlug, stateCode, cityAreas, category } = validatedQuery;
-  const categorySeed = hashString(category.id || "tata-ace");
-  const citySeed = hashString(citySlug || "kolkata");
-
-  return Array.from({ length: 10 }, (_, i) => {
-    // Unique deterministic driver name for every single vehicle and city
-    const fnIndex = (categorySeed + i * 7 + (citySeed % 13)) % FIRST_NAMES.length;
-    const lnIndex = (categorySeed * 3 + i * 11 + (citySeed % 17)) % LAST_NAMES.length;
-    const fn = FIRST_NAMES[fnIndex];
-    const ln = LAST_NAMES[lnIndex];
-
-    // Unique phone number per vehicle
-    const prefix = PREFIXES[(categorySeed + i * 3 + (citySeed % 5)) % PREFIXES.length];
-    const mid = String(100000 + ((categorySeed * 17 + i * 49231 + citySeed) % 900000));
-    const last2 = String(10 + ((categorySeed * 7 + i * 31) % 90));
-    const fullPhone = `${prefix}${mid}${last2}`;
-    const masked = `${prefix}******${last2}`;
-
-    // Unique registered commercial vehicle plate per vehicle
-    const rtoNum = String(1 + ((categorySeed + i * 9 + (citySeed % 7)) % 88)).padStart(2, "0");
-    const series = RTO_SERIES[(categorySeed + i * 5) % RTO_SERIES.length];
-    const plateEnd = String(1000 + ((categorySeed * 13 + i * 379) % 9000));
-    const vehicleNumber = `${stateCode}-${rtoNum}-${series}-****-${plateEnd.slice(-2)}`;
-
-    const area = cityAreas[(categorySeed + i) % cityAreas.length];
-    const experience = `${3 + ((categorySeed + i * 2) % 9)} Years Driving`;
-    const rating = (4.6 + (((categorySeed + i * 7) % 5) * 0.1)).toFixed(1);
-    const trips = 110 + ((categorySeed * 5 + i * 37) % 320);
-    const distance = (1.1 + (((categorySeed + i * 3) % 7) * 0.7)).toFixed(1) + " km away";
-
-    return {
-      id: `driver-${category.id}-${i}`,
-      name: `${fn} ${ln}`,
-      vehicleType: category.vehicle,
-      vehicleNumber: vehicleNumber,
-      city: cityName,
-      area: area,
-      experience: experience,
-      price: category.baseRate || `₹${800 + (i % 6) * 150} Base`,
-      rating: rating,
-      trips: trips,
-      distance: distance,
-      status: "Commercial DL & RC Verified",
-      phoneMasked: masked,
-      phoneRaw: null,
-    };
-  });
-}
-
-// Helper to extract first 2 and last 2 digits for clear display, and middle 6 for security blur
-function getPhoneDisplayParts(phoneRaw, phoneMasked) {
-  if (phoneRaw && String(phoneRaw).replace(/\D/g, "").length >= 10) {
-    const clean = String(phoneRaw).replace(/\D/g, "");
-    return {
-      prefix: clean.slice(-10, -8),
-      suffix: clean.slice(-2),
-      middle: clean.slice(-8, -2),
-    };
-  }
-  const cleanMask = String(phoneMasked || "98******21").replace(/\s+/g, "");
-  const prefix = cleanMask.slice(0, 2) || "98";
-  const suffix = cleanMask.slice(-2) || "21";
-  const middle = "849201"; // Realistic 6-digit placeholder to render under the authentic blur filter
-  return { prefix, suffix, middle };
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center space-y-4 shadow-2xs">
+      <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+        <Truck className="w-6 h-6" />
+      </div>
+      <div className="space-y-1">
+        <h3 className="text-base sm:text-lg font-black text-slate-900">
+          No verified {vehicleLabel} listings currently active in {cityName}
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+          We only display drivers actually registered in the selected city—we never show out-of-city drivers or approximate distances. Switch to a nearby hub or request assisted dispatch.
+        </p>
+      </div>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+        <button
+          type="button"
+          onClick={onChangeCity}
+          className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black transition-colors cursor-pointer"
+        >
+          Browse Nearby Hubs
+        </button>
+        <a
+          href={`https://wa.me/919331488999?text=${encodeURIComponent(`Hi GoMyTruck, I need a ${vehicleLabel} in ${cityName}. Please check dispatch availability.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-colors"
+        >
+          Request Dispatch on WhatsApp
+        </a>
+      </div>
+    </div>
+  );
 }
 
 export default function DirectContactPage() {
@@ -408,10 +416,23 @@ export default function DirectContactPage() {
   });
 
   const [isCityModalOpen, setIsCityModalOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState(VEHICLE_CATEGORIES[0]);
+  const [selectedCategory, setSelectedCategory] = useState(() =>
+    resolveCategoryFromParam(searchParams.get("vehicle"))
+  );
   const vehicleCallTarget = useMemo(() => {
     return getPluralVehicleName(selectedCategory?.label || selectedCategory?.vehicle || "");
   }, [selectedCategory]);
+
+  // Keep selectedCategory synchronized with ?vehicle= URL param
+  useEffect(() => {
+    const paramVehicle = searchParams.get("vehicle");
+    if (paramVehicle) {
+      const matched = resolveCategoryFromParam(paramVehicle);
+      if (matched && matched.id !== selectedCategory?.id) {
+        setSelectedCategory(matched);
+      }
+    }
+  }, [searchParams]);
   const [isWorkerModalOpen, setIsWorkerModalOpen] = useState(() => {
     return (
       searchParams.get("openModal") === "true" ||
@@ -503,8 +524,9 @@ export default function DirectContactPage() {
   const [isPayingRazorpay, setIsPayingRazorpay] = useState(false);
   const [razorpayError, setRazorpayError] = useState(null);
 
-  // Live driver leads state from database
-  const [backendDrivers, setBackendDrivers] = useState(null);
+  // Live driver leads & DB category counts state from database
+  const [backendDrivers, setBackendDrivers] = useState([]);
+  const [driverCounts, setDriverCounts] = useState({ total: 0, byCategory: {}, cityCounts: null });
   const [isLoadingDrivers, setIsLoadingDrivers] = useState(false);
 
   // Contact numbers are ONLY unmasked if:
@@ -571,25 +593,23 @@ export default function DirectContactPage() {
     };
   }, [isWorkerModalOpen, showSuccessModal, isRazorpayModalOpen, isLoginAlertModalOpen]);
 
-  // 3-way internal validation engine
-  const validatedQuery = useMemo(() => {
-    return validateDirectContactQuery(selectedCity, selectedCategory);
-  }, [selectedCity, selectedCategory]);
+  // Fetch real verified driver counts from backend DB
+  useEffect(() => {
+    let isMounted = true;
+    fetch(`${API_BASE}/form-driver-leads/direct-counts?city=${encodeURIComponent(selectedCity.name)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.success && data?.data) {
+          setDriverCounts(data.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedCity.name]);
 
-  // Fallback deterministic drivers seeded uniquely per Vehicle Category AND City
-  const fallbackDrivers = useMemo(() => {
-    return generateDynamicDrivers(validatedQuery);
-  }, [validatedQuery]);
-
-  // Dynamic social proof metrics synthesized deterministically for this city & vehicle class
-  const activeDriverStats = useMemo(() => {
-    const seed = hashString((selectedCity?.slug || "kolkata") + (selectedCategory?.id || "tata-ace"));
-    const available = 12 + (seed % 14); // 12 to 25 verified active drivers
-    const unlockedToday = 34 + (seed % 28); // 34 to 61 recent unlocks
-    return { available, unlockedToday };
-  }, [selectedCity?.slug, selectedCategory?.id]);
-
-  // Fetch verified drivers from backend DB (49,644+ FormDriverLeads)
+  // Fetch verified drivers from backend DB strictly matching vehicleType and city
   useEffect(() => {
     let isMounted = true;
     setIsLoadingDrivers(true);
@@ -600,14 +620,14 @@ export default function DirectContactPage() {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+        if (data.success && Array.isArray(data.data)) {
           if (isMounted) setBackendDrivers(data.data.slice(0, 10));
           return;
         }
-        throw new Error("No data returned");
+        if (isMounted) setBackendDrivers([]);
       } catch {
         if (isMounted) {
-          setBackendDrivers(null); // Fall back to deterministic seeded generator
+          setBackendDrivers([]);
         }
       } finally {
         if (isMounted) setIsLoadingDrivers(false);
@@ -618,8 +638,8 @@ export default function DirectContactPage() {
     return () => { isMounted = false; };
   }, [selectedCategory.id, selectedCity.name]);
 
-  // Active drivers list: real database leads if available, else deterministic category-seeded fallback
-  const driversList = backendDrivers && backendDrivers.length > 0 ? backendDrivers : fallbackDrivers;
+  // Active drivers list: strictly live database leads for the selected city & vehicle
+  const driversList = backendDrivers;
 
   // Check if current logged-in user phone has an approved/verified unlock on backend
   const checkExistingUnlock = useCallback(async (phone) => {
@@ -642,11 +662,6 @@ export default function DirectContactPage() {
               unmaskedMap[w.id] = w.phone;
             });
           }
-          driversList.forEach((d) => {
-            if (!unmaskedMap[d.id] && d.phoneRaw) {
-              unmaskedMap[d.id] = d.phoneRaw;
-            }
-          });
           const envelope = {
             isUnlocked: true,
             unmaskedNumbers: unmaskedMap,
@@ -719,12 +734,12 @@ export default function DirectContactPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Copy all 10 driver contacts
+  // Copy all driver contacts
   const copyAllNumbers = () => {
     const list = driversList
       .map((d, idx) => {
-        const num = unmaskedNumbers[d.id] || d.phoneRaw || "6291957542";
-        return `${idx + 1}. ${d.name} (${d.vehicleType}): +91 ${num} [${d.area}, ${selectedCity.name}]`;
+        const num = unmaskedNumbers[d.id] || "Pending verification";
+        return `${idx + 1}. ${d.name} (${d.vehicleType}): +91 ${num} [${d.area}, ${d.city || selectedCity.name}]`;
       })
       .join("\n");
     navigator.clipboard.writeText(list);
@@ -732,11 +747,11 @@ export default function DirectContactPage() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  // Download all 10 driver contacts as text file (.txt)
+  // Download unlocked driver contacts as text file (.txt)
   const downloadContactsTxt = () => {
     const lines = [
       `=============================================================`,
-      `  GOMYTRUCK DIRECT DRIVER CONNECT — 10 VERIFIED DRIVERS`,
+      `  GOMYTRUCK DIRECT DRIVER CONNECT — VERIFIED DRIVERS`,
       `=============================================================`,
       `Vehicle:     ${selectedCategory.label}`,
       `City:        ${selectedCity.name}`,
@@ -745,12 +760,12 @@ export default function DirectContactPage() {
       `-------------------------------------------------------------`,
       ``,
       ...driversList.map((d, idx) => {
-        const num = unmaskedNumbers[d.id] || d.phoneRaw || "6291957542";
-        return `${idx + 1}. ${d.name.toUpperCase()}\n   Vehicle:    ${d.vehicleType} (${d.vehicleNumber})\n   Phone:      ${num}\n   Location:   ${d.area}, ${selectedCity.name}\n   Experience: ${d.experience}\n   Base Fare:  ${d.price}\n   Status:     Commercial DL & RC Verified\n`;
+        const num = unmaskedNumbers[d.id] || "Pending verification";
+        return `${idx + 1}. ${d.name.toUpperCase()}\n   Vehicle:    ${d.vehicleType} (${d.vehicleNumber})\n   Phone:      ${num}\n   Location:   ${d.area}, ${d.city || selectedCity.name}\n   Experience: ${d.experience}\n   Base Fare:  ${d.price}\n   Status:     Commercial DL & RC Verified\n`;
       }),
       `-------------------------------------------------------------`,
       `Direct Call & WhatsApp Enabled. Zero Middleman Fees.`,
-      `Support: support@gomytruck.com | +91 62919 57542 | gomytruck.com`,
+      `Support: support@gomytruck.com | +91 93314 88999 | gomytruck.com`,
       `=============================================================`,
     ].join("\n");
 
@@ -772,7 +787,7 @@ export default function DirectContactPage() {
       `_Zero Broker Commission · Flat ₹99 Unlocked_`,
       ``,
       ...driversList.map((d, idx) => {
-        const num = unmaskedNumbers[d.id] || d.phoneRaw || "6291957542";
+        const num = unmaskedNumbers[d.id] || "Pending verification";
         return `*${idx + 1}. ${d.name}* (${d.vehicleType} - ${d.vehicleNumber})\n📞 Phone: ${num}\n📍 ${d.area} | Rate: ${d.price}\n`;
       }),
       `Direct Contact via gomytruck.com`,
@@ -870,13 +885,9 @@ export default function DirectContactPage() {
         },
         handler: async function (response) {
           try {
-            // Build the unmasked phone map from local driversList
             const unmaskedMap = {};
-            driversList.forEach((d) => {
-              if (d.phoneRaw) unmaskedMap[d.id] = d.phoneRaw;
-            });
 
-            // 3. Verify Razorpay payment on backend with cryptographic HMAC
+            // 3. Verify Razorpay payment on backend with cryptographic HMAC and retrieve real unmasked numbers
             try {
               const verifyRes = await fetch(`${API_BASE}/payments/verify-direct-contact`, {
                 method: "POST",
@@ -935,9 +946,6 @@ export default function DirectContactPage() {
           } catch (verifyErr) {
             if (response?.razorpay_payment_id) {
               const fallbackMap = {};
-              driversList.forEach((d) => {
-                if (d.phoneRaw) fallbackMap[d.id] = d.phoneRaw;
-              });
               const fallbackEnvelope = {
                 isUnlocked: true,
                 unmaskedNumbers: fallbackMap,
@@ -1003,17 +1011,17 @@ export default function DirectContactPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": `Commercial Truck Driver Mating & Direct Contact Directory in ${selectedCity.name}`,
-      "serviceType": "Freight Matching & Driver Directory",
+      "name": `Commercial Truck Driver Direct Contact Directory in ${selectedCity.name}`,
+      "serviceType": "Freight Matching & Owner-Driver Directory",
       "provider": { "@id": "https://gomytruck.com/#organization" },
       "areaServed": selectedCity.name,
-      "description": `Direct freight mating directory providing instant phone access to verified commercial drivers across ${selectedCity.name} without transport broker commissions.`
+      "description": `Direct owner-driver contact directory providing verified commercial driver phone access across ${selectedCity.name} without transport broker commissions.`
     },
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How to Get Direct Truck Driver Phone Numbers Without Broker Commission",
-      "description": "Step-by-step guide to unlocking 10 verified truck driver contacts for flat ₹99.",
+      "description": "Step-by-step guide to unlocking verified commercial truck driver contacts for flat ₹99 (incl. GST).",
       "step": [
         {
           "@type": "HowToStep",
@@ -1025,13 +1033,13 @@ export default function DirectContactPage() {
           "@type": "HowToStep",
           "position": 2,
           "name": "Complete ₹99 One-Time Payment",
-          "text": "Pay the flat ₹99 unlock fee securely via Razorpay (UPI, Cards, NetBanking)."
+          "text": "Pay the flat ₹99 (incl. 18% GST) unlock fee securely via Razorpay (UPI, Cards, NetBanking)."
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Call & Negotiate Directly",
-          "text": "Instantly receive 10 verified driver phone numbers. Call or WhatsApp directly to negotiate trip fares."
+          "text": "Instantly receive verified driver phone numbers for your selected hub. Call or WhatsApp directly to negotiate trip fares."
         }
       ]
     },
@@ -1041,10 +1049,10 @@ export default function DirectContactPage() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": `What is a truck mating number in logistics?`,
+          "name": "What is GoMyTruck Direct Driver Connect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In Indian logistics, a truck mating number is the direct contact reference used to match an available commercial truck with a cargo consignment. GoMyTruck simplifies this by letting shippers unlock 10 direct driver mobile numbers in their city for a flat ₹99 fee."
+            "text": "Direct Driver Connect gives shippers verified owner-driver mobile numbers for their chosen vehicle class and city hub for a flat ₹99 (incl. GST) fee, eliminating transport broker markups."
           }
         },
         {
@@ -1052,7 +1060,7 @@ export default function DirectContactPage() {
           "name": `How can I get direct phone numbers of truck drivers in ${selectedCity.name}?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `GoMyTruck allows you to unlock direct phone numbers of 10 verified commercial truck drivers and fleet owners in ${selectedCity.name} for a flat one-time fee of ₹99. You receive their real mobile numbers to call or WhatsApp directly without middlemen.`
+            "text": `GoMyTruck allows you to unlock direct phone numbers of verified commercial truck drivers and fleet owners in ${selectedCity.name} for a flat one-time fee of ₹99 (incl. GST). You receive their real mobile numbers to call or WhatsApp directly without middlemen.`
           }
         },
         {
@@ -1060,7 +1068,7 @@ export default function DirectContactPage() {
           "name": "Is there any broker commission or middleman fee with GoMyTruck Direct Driver Connect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. GoMyTruck is a 100% zero-broker direct contact system. You pay a one-time unlock fee of ₹99 and deal directly with the truck drivers with zero commission."
+            "text": "No. GoMyTruck charges 0% trip commission on Direct Driver Connect. You pay a one-time unlock fee of ₹99 (incl. GST) and deal directly with the vehicle owner."
           }
         },
         {
@@ -1076,7 +1084,7 @@ export default function DirectContactPage() {
           "name": "How much do traditional transport brokers charge compared to GoMyTruck?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Traditional transport brokers charge ₹500 to ₹2,000 per trip or deduct 10% to 25% commission from the freight. GoMyTruck Direct Connect replaces broker commissions entirely with a flat ₹99 one-time direct access fee."
+            "text": "Typical market freight brokers charge ₹500 to ₹2,000 per trip or deduct 10% to 25% commission from the freight. GoMyTruck Direct Connect replaces broker commissions with a flat ₹99 (incl. GST) direct access fee."
           }
         }
       ]
@@ -1087,9 +1095,10 @@ export default function DirectContactPage() {
     <>
       <SEOHead
         title={`Direct Driver & Partner Contact in ${selectedCity.name} | Zero Broker Commission | GoMyTruck`}
-        description={`Call 10 verified commercial ${vehicleCallTarget} in ${selectedCity.name} for just flat ₹99. Zero broker cuts, direct freight negotiation.`}
+        description={`Call verified commercial ${vehicleCallTarget} in ${selectedCity.name} for just flat ₹99 (incl. GST). Zero broker cuts, direct freight negotiation.`}
         canonical="/direct-driver-contact"
-        keywords={`direct truck driver phone number, hire truck driver without broker, truck mating number, lorry mating contact number, transporter contact number ${selectedCity.name}, tata ace driver phone number, bolero pickup driver contact number, truck driver mobile number list`}
+        noIndex={Boolean(searchParams.get("city") || searchParams.get("vehicle"))}
+        keywords={`truck driver direct contact, book truck owner directly, owner driver phone number, hire truck driver without broker, transporter contact number ${selectedCity.name}, tata ace driver phone number, bolero pickup driver contact number`}
         jsonLd={directContactSchemas}
       />
 
@@ -1184,7 +1193,9 @@ export default function DirectContactPage() {
                               {cat.label}
                             </span>
                             <span className={["text-[8.5px] font-bold block leading-none mt-0.5", isSelected ? "text-amber-100" : "text-slate-400"].join(" ")}>
-                              {cat.leadCount}
+                              {driverCounts?.byCategory?.[cat.id] > 0
+                                ? `${driverCounts.byCategory[cat.id].toLocaleString("en-IN")} Verified`
+                                : cat.payload}
                             </span>
                           </div>
                         </button>
@@ -1193,14 +1204,24 @@ export default function DirectContactPage() {
                   </div>
                 </div>
 
-                {/* Live Pulsing Social Proof Pill */}
+                {/* Live Supply Indicator Pill (Strictly from DB Count / Results) */}
                 <div className="mb-4 flex items-center gap-2 px-3 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300/80 shadow-2xs">
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
                   </span>
                   <p className="text-[11px] sm:text-[11.5px] font-bold text-emerald-950 leading-tight">
-                    <strong className="text-emerald-900">{activeDriverStats.available} {selectedCategory.label} drivers</strong> active in {selectedCity.name}. <span className="text-emerald-700">{activeDriverStats.unlockedToday} shippers</span> unlocked numbers in the last 24h.
+                    {isLoadingDrivers ? (
+                      <>Checking live verified {selectedCategory.label} supply in {selectedCity.name}...</>
+                    ) : driversList.length > 0 ? (
+                      <>
+                        <strong className="text-emerald-900">{driversList.length} verified {selectedCategory.label}</strong>{" "}
+                        {driversList.length === 1 ? "driver" : "drivers"} listed in {selectedCity.name}.
+                      </>
+                    ) : (
+                      <>
+                        No {selectedCategory.label} listings active in {selectedCity.name} yet.
+                      </>
+                    )}
                   </p>
                 </div>
 
@@ -1212,16 +1233,16 @@ export default function DirectContactPage() {
                       <p className="text-sm font-black text-slate-900">Direct Driver Unlock</p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs line-through text-slate-400 mr-2">₹500</span>
                       <span className="text-2xl font-black text-emerald-600">₹99</span>
+                      <span className="block text-[10px] font-semibold text-slate-500">Incl. 18% GST</span>
                     </div>
                   </div>
 
                   {/* Broker Margin Value Contrast */}
                   <div className="pt-2 border-t border-amber-200/80 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between font-semibold text-slate-600">
-                      <span>Traditional Broker Commission:</span>
-                      <span className="text-rose-600 font-bold line-through">₹1,500 – ₹2,500</span>
+                      <span>Typical Market Broker Commission:</span>
+                      <span className="text-rose-700 font-bold">₹500 – ₹2,000 / trip</span>
                     </div>
                     <div className="flex items-center justify-between font-black text-emerald-950">
                       <span className="flex items-center gap-1 text-emerald-800">
@@ -1256,15 +1277,19 @@ export default function DirectContactPage() {
                   <div className="space-y-3">
                     <button
                       type="button"
-                      disabled={isProcessing}
+                      disabled={isProcessing || driversList.length === 0}
                       onClick={handleRazorpayPayment}
-                      className="w-full py-4 px-4 sm:px-6 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-300/40 hover:shadow-amber-400/50 transition-all active:scale-98 cursor-pointer"
+                      className="w-full py-4 px-4 sm:px-6 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-lg shadow-amber-300/40 hover:shadow-amber-400/50 transition-all active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <Zap className="w-5 h-5 fill-current animate-bounce shrink-0" />
+                      <Zap className="w-5 h-5 fill-current shrink-0" />
                       <span className="text-center leading-tight">
-                        {isProcessing ? "Processing..." : `Call 10 Verified ${vehicleCallTarget} — ₹99 (Save ₹1,500)`}
+                        {isProcessing
+                          ? "Processing..."
+                          : driversList.length === 0
+                            ? `No ${selectedCategory.label} drivers in ${selectedCity.name}`
+                            : `Call ${driversList.length} Verified ${vehicleCallTarget} — ₹99`}
                       </span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
+                      {driversList.length > 0 && <ArrowRight className="w-4 h-4 shrink-0" />}
                     </button>
                   </div>
                 ) : (
@@ -1382,11 +1407,13 @@ export default function DirectContactPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                      10 Verified {vehicleCallTarget}
+                      {driversList.length > 0 ? `${driversList.length} Verified ${vehicleCallTarget}` : `Verified ${vehicleCallTarget}`}
                     </h2>
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
-                      Live
-                    </span>
+                    {driversList.length > 0 && (
+                      <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+                        Live
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Active in {selectedCity.name} · Direct contact without broker commission
@@ -1415,152 +1442,28 @@ export default function DirectContactPage() {
               </div>
 
               {/* Drivers List Display */}
-              <div className="space-y-3">
-                {driversList.map((driver, index) => {
-                  const fullNumber = isUnlockedForUser
-                    ? (unmaskedNumbers[driver.id] || driver.phoneRaw)
-                    : null;
-                  const isDriverUnlocked = Boolean(fullNumber);
-
-                  return (
-                    <div
+              <div className="space-y-3" data-nosnippet>
+                {driversList.length > 0 ? (
+                  driversList.map((driver, index) => (
+                    <DriverContactCard
                       key={driver.id || index}
-                      className={[
-                        "relative overflow-hidden rounded-2xl p-3 sm:p-3.5 border-2 transition-all space-y-2.5",
-                        isDriverUnlocked
-                          ? "border-emerald-300 bg-gradient-to-b from-white via-emerald-50/10 to-emerald-50/20 shadow-[0_4px_12px_-2px_rgba(16,185,129,0.12)]"
-                          : "border-amber-200/90 bg-gradient-to-b from-white via-white to-amber-50/20 shadow-[0_4px_14px_-2px_rgba(217,119,6,0.1),0_2px_4px_-1px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_-3px_rgba(217,119,6,0.16)] hover:border-amber-400/90"
-                      ].join(" ")}
-                    >
-                      {/* 3D Top Accent Bar */}
-                      <div className={`absolute inset-x-0 top-0 h-1 ${isDriverUnlocked ? "bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500" : "bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500"}`} />
-
-                      {/* Top Section: Avatar, Info & Upper-Right Floating Rating & Price */}
-                      <div className="flex items-start justify-between gap-2.5 pt-0.5">
-                        {/* Left: Driver Info */}
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          {/* Avatar */}
-                          <div className="relative shrink-0">
-                            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs ring-2 ring-white">
-                              {driver.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
-                            </div>
-                            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
-                          </div>
-
-                          {/* Details */}
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <h4 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
-                                {driver.name}
-                              </h4>
-                              <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs">
-                                <BadgeCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-                                Verified DL &amp; RC
-                              </span>
-                            </div>
-
-                            <p className="text-[11px] text-slate-600 font-semibold leading-snug">
-                              {driver.vehicleType} · <span className="text-slate-500 font-normal">{driver.vehicleNumber}</span>
-                            </p>
-
-                            {/* Kilometer first, then location of driver */}
-                            <div className="flex items-center gap-1 text-[10.5px] text-slate-500 font-medium leading-snug truncate">
-                              <span className="text-amber-800 font-bold whitespace-nowrap">📍 {driver.distance}</span>
-                              <span className="text-slate-300">·</span>
-                              <span className="text-slate-600 font-medium truncate">{driver.area}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Right: UPPER RIGHT RATING + JOBS + PRICE */}
-                        <div className="flex flex-col items-end gap-0.5 shrink-0">
-                          <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
-                            <span className="font-black text-xs text-amber-950">{driver.rating}</span>
-                          </div>
-                          <span className="text-[9.5px] font-bold text-slate-400 whitespace-nowrap">
-                            {driver.trips}+ trips
-                          </span>
-                          <span className="font-black text-[10.5px] text-slate-800 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap mt-0.5">
-                            {driver.price}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* BIG & WIDE Number Section */}
-                      {isDriverUnlocked ? (
-                        <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300 shadow-2xs flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-2xs shrink-0">
-                              <Unlock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                            </div>
-                            <div className="font-mono text-xs sm:text-sm font-black text-emerald-950 tracking-tight flex items-center gap-0.5">
-                              <span className="text-emerald-700 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
-                              <span>{fullNumber.length === 10 ? `${fullNumber.slice(0, 5)} ${fullNumber.slice(5)}` : fullNumber}</span>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => copyToClipboard(fullNumber, driver.id)}
-                              className="p-1 rounded-md text-emerald-700 hover:text-emerald-950 hover:bg-emerald-100 transition-colors cursor-pointer"
-                              title="Copy Phone Number"
-                            >
-                              {copiedId === driver.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                            </button>
-                          </div>
-
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <a
-                              href={`tel:${fullNumber}`}
-                              className="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
-                            >
-                              <Phone className="w-3 h-3" />
-                              <span>Call</span>
-                            </a>
-                            <a
-                              href={`https://wa.me/${fullNumber.replace(/\D/g, "")}?text=Hello%20${encodeURIComponent(driver.name)}%2C%20I%20got%20your%20number%20via%20GoMyTruck%20for%20${encodeURIComponent(selectedCategory.label)}%20transport.`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1 bg-green-600 hover:bg-green-700 text-white text-[11px] sm:text-xs font-black px-2 sm:px-2.5 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
-                            >
-                              <MessageSquare className="w-3 h-3" />
-                              <span>WA</span>
-                            </a>
-                          </div>
-                        </div>
-                      ) : (
-                        (() => {
-                          const { prefix, suffix, middle } = getPhoneDisplayParts(driver.phoneRaw, driver.phoneMasked);
-                          return (
-                            <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-amber-50/90 via-orange-50/50 to-amber-100/70 border border-amber-200/90 shadow-2xs flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-2xs shrink-0">
-                                  <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                                </div>
-                                <div className="flex items-center font-mono text-xs sm:text-sm font-black text-slate-900 tracking-tight">
-                                  <span className="text-slate-400 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
-                                  <span className="text-slate-900 font-black">{prefix}</span>
-                                  <span className="mx-0.5 px-1 py-0.5 rounded select-none filter blur-[3.5px] text-slate-500 font-mono tracking-wider bg-amber-100/60 pointer-events-none inline-block text-[11px] sm:text-xs">
-                                    {middle}
-                                  </span>
-                                  <span className="text-slate-900 font-black">{suffix}</span>
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={handleRazorpayPayment}
-                                className="inline-flex items-center gap-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
-                              >
-                                <span>Unlock (₹99)</span>
-                                <ChevronRight className="w-3 h-3" />
-                              </button>
-                            </div>
-                          );
-                        })()
-                      )}
-                    </div>
-                  );
-                })}
+                      driver={driver}
+                      index={index}
+                      fullNumber={isUnlockedForUser ? unmaskedNumbers[driver.id] : null}
+                      copiedId={copiedId}
+                      selectedCategoryLabel={selectedCategory.label}
+                      onCopy={copyToClipboard}
+                      onUnlockClick={handleRazorpayPayment}
+                    />
+                  ))
+                ) : (
+                  <EmptyDriverSupplyNotice
+                    cityName={selectedCity.name}
+                    vehicleLabel={selectedCategory.label}
+                    isLoading={isLoadingDrivers}
+                    onChangeCity={() => setIsCityModalOpen(true)}
+                  />
+                )}
               </div>
 
             </div>
@@ -1598,9 +1501,9 @@ export default function DirectContactPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {[
-                    ["Direct driver phone number",  "Yes (10 Numbers)", "No (Gated behind middleman)"],
+                    ["Direct driver phone number",  "Yes (Direct Numbers)", "No (Gated behind middleman)"],
                     ["Commercial DL & RC verified", "Yes (100% checked)", "Unverified / Unknown driver"],
-                    ["Total fee",                   "₹99 one-time flat", "₹500 to ₹2,000 commission"],
+                    ["Total fee",                   "₹99 (Incl. 18% GST) flat", "Typical fee: ₹500 to ₹2,000"],
                     ["Broker freight markup",       "0% Zero Brokerage", "10% to 25% per load"],
                     ["Instant phone reveal",        "Yes · Instant Access", "Hours of broker phone tag"],
                     ["Direct freight negotiation",  "Yes · Negotiate Directly", "Inflated middleman rate"],
@@ -1622,12 +1525,12 @@ export default function DirectContactPage() {
           <h2 className="text-2xl font-black text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
           <div className="space-y-3">
             {[
-              { q: `What is a truck mating number in logistics?`, a: `In Indian transport logistics, a truck mating number refers to matching an available truck driver to a cargo consignment. GoMyTruck simplifies this process by providing direct phone numbers of 10 verified commercial drivers for a flat ₹99 fee.` },
-              { q: `How can I get direct phone numbers of truck drivers in ${selectedCity.name}?`, a: `GoMyTruck's Direct Connect unlocks 10 verified commercial truck driver phone numbers in ${selectedCity.name} for a flat ₹99 — zero broker commission, zero middleman charges. You contact the vehicle owner directly.` },
-              { q: `What is the ₹99 driver contact unlock?`, a: `For ₹99 you receive direct mobile numbers of 10 commercial DL and vehicle RC verified truck drivers in your chosen vehicle category and city. No broker fee, no trip percentage cut.` },
-              { q: `What if I refresh the page or lose the numbers?`, a: `All unlocked numbers are automatically preserved in your device storage and can be downloaded as a text file, shared directly to your WhatsApp, or accessed anytime.` },
-              { q: `How much do transport brokers charge vs GoMyTruck?`, a: `Traditional freight brokers charge ₹500 to ₹2,000 as middleman commission or add 10% to 25% ongoing margin. GoMyTruck replaces this with a flat ₹99 one-time unlock fee.` },
-              { q: `Which cities are covered?`, a: `Kolkata, Howrah, Barrackpore, Mumbai, Bengaluru, Delhi NCR, Pune, Ahmedabad, Surat, Hyderabad, Chennai, Jaipur, Lucknow, and 60+ cities across India.` },
+              { q: `What is GoMyTruck Direct Driver Connect?`, a: `Direct Driver Connect lets shippers unlock verified commercial owner-driver phone numbers for their chosen vehicle class and hub for a flat ₹99 (incl. 18% GST) fee, bypassing transport broker commissions.` },
+              { q: `How can I get direct phone numbers of truck drivers in ${selectedCity.name}?`, a: `GoMyTruck Direct Connect unlocks verified commercial truck driver phone numbers in ${selectedCity.name} for a flat ₹99 (incl. 18% GST) — zero broker commission, zero middleman charges. You contact the vehicle owner directly.` },
+              { q: `What is the ₹99 driver contact unlock?`, a: `For ₹99 (incl. 18% GST) you receive direct mobile numbers of commercial DL and vehicle RC verified truck drivers in your chosen vehicle category and city hub. No broker fee, no trip percentage cut.` },
+              { q: `What if I refresh the page or lose the numbers?`, a: `All unlocked numbers remain accessible in your unlock history and can be downloaded as a text file, shared directly to your WhatsApp, or accessed anytime.` },
+              { q: `How much do transport brokers charge vs GoMyTruck?`, a: `Typical market freight brokers charge ₹500 to ₹2,000 as middleman commission or add 10% to 25% ongoing margin. GoMyTruck replaces this with a flat ₹99 (incl. GST) one-time unlock fee.` },
+              { q: `Which cities are covered?`, a: `Active supply covers Kolkata, Barrackpore, Howrah, Dankuni, Durgapur, Siliguri (West Bengal) and Bengaluru hubs including Peenya, Bommasandra, Nelamangala, Hoskote, and Whitefield (Karnataka).` },
             ].map(({ q, a }) => (
               <details key={q} className="bg-white border border-slate-200 rounded-2xl shadow-2xs group">
                 <summary className="px-5 py-4 font-semibold text-slate-800 cursor-pointer flex items-center justify-between list-none">
@@ -1690,7 +1593,7 @@ export default function DirectContactPage() {
                 {[
                   { icon: BadgeCheck, text: "Commercial DL & RC Verified", color: "bg-emerald-50 text-emerald-800 border-emerald-200/90", iconColor: "text-emerald-600" },
                   { icon: Banknote, text: "Zero Broker Margin", color: "bg-amber-50 text-amber-900 border-amber-200/90", iconColor: "text-amber-600" },
-                  { icon: Phone, text: "10 Direct Mobile Numbers", color: "bg-blue-50 text-blue-900 border-blue-200/90", iconColor: "text-blue-600" },
+                  { icon: Phone, text: "Direct Mobile Numbers", color: "bg-blue-50 text-blue-900 border-blue-200/90", iconColor: "text-blue-600" },
                   { icon: ShieldCheck, text: "Direct WhatsApp & Call", color: "bg-teal-50 text-teal-900 border-teal-200/90", iconColor: "text-teal-600" },
                 ].map(({ icon: Icon, text, color, iconColor }) => (
                   <span
@@ -1728,153 +1631,32 @@ export default function DirectContactPage() {
               </div>
             </div>
 
-            {/* Slidable/Scrollable List of 10 Driver Cards */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 sm:px-6 space-y-3 z-10 custom-scrollbar text-left">
-              {driversList.map((driver, index) => {
-                const fullNumber = isUnlockedForUser
-                  ? (unmaskedNumbers[driver.id] || driver.phoneRaw)
-                  : null;
-                const isDriverUnlocked = Boolean(fullNumber);
-
-                return (
-                  <div
+            {/* Slidable/Scrollable List of Driver Cards */}
+            <div className="flex-1 overflow-y-auto px-4 py-3 sm:px-6 space-y-3 z-10 custom-scrollbar text-left" data-nosnippet>
+              {driversList.length > 0 ? (
+                driversList.map((driver, index) => (
+                  <DriverContactCard
                     key={driver.id || index}
-                    className={[
-                      "relative overflow-hidden rounded-2xl p-3 sm:p-3.5 border-2 transition-all space-y-2.5",
-                      isDriverUnlocked
-                        ? "border-emerald-300 bg-gradient-to-b from-white via-emerald-50/10 to-emerald-50/20 shadow-[0_4px_12px_-2px_rgba(16,185,129,0.12)]"
-                        : "border-amber-200/90 bg-gradient-to-b from-white via-white to-amber-50/20 shadow-[0_4px_14px_-2px_rgba(217,119,6,0.1),0_2px_4px_-1px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_-3px_rgba(217,119,6,0.16)] hover:border-amber-400/90"
-                    ].join(" ")}
-                  >
-                    {/* 3D Top Accent Bar */}
-                    <div className={`absolute inset-x-0 top-0 h-1 ${isDriverUnlocked ? "bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500" : "bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500"}`} />
-
-                    {/* Top Section: Avatar, Info & Upper-Right Floating Rating & Price */}
-                    <div className="flex items-start justify-between gap-2.5 pt-0.5">
-                      {/* Left: Driver Info */}
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        {/* Avatar */}
-                        <div className="relative shrink-0">
-                          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs ring-2 ring-white">
-                            {driver.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
-                          </div>
-                          <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
-                        </div>
-
-                        {/* Details */}
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <h4 className="font-black text-slate-900 text-sm sm:text-base leading-tight truncate">
-                              {driver.name}
-                            </h4>
-                            <span className="inline-flex items-center gap-0.5 bg-emerald-50 text-emerald-800 border border-emerald-300/80 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full shadow-2xs">
-                              <BadgeCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-                              Verified DL &amp; RC
-                            </span>
-                          </div>
-
-                          <p className="text-[11px] text-slate-600 font-semibold leading-snug">
-                            {driver.vehicleType} · <span className="text-slate-500 font-normal">{driver.vehicleNumber}</span>
-                          </p>
-
-                          {/* Kilometer first, then location of driver */}
-                          <div className="flex items-center gap-1 text-[10.5px] text-slate-500 font-medium leading-snug truncate">
-                            <span className="text-amber-800 font-bold whitespace-nowrap">📍 {driver.distance}</span>
-                            <span className="text-slate-300">·</span>
-                            <span className="text-slate-600 font-medium truncate">{driver.area}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Right: UPPER RIGHT RATING + JOBS + PRICE */}
-                      <div className="flex flex-col items-end gap-0.5 shrink-0">
-                        <div className="flex items-center gap-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 text-amber-950 px-2 py-0.5 rounded-lg shadow-2xs">
-                          <Star className="w-3 h-3 fill-amber-400 text-amber-500 shrink-0" />
-                          <span className="font-black text-xs text-amber-950">{driver.rating}</span>
-                        </div>
-                        <span className="text-[9.5px] font-bold text-slate-400 whitespace-nowrap">
-                          {driver.trips}+ trips
-                        </span>
-                        <span className="font-black text-[10.5px] text-slate-800 bg-slate-100 border border-slate-200/80 px-1.5 py-0.5 rounded-md whitespace-nowrap mt-0.5">
-                          {driver.price}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* BIG & WIDE Number Section */}
-                    {isDriverUnlocked ? (
-                      <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300 shadow-2xs flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-2xs shrink-0">
-                            <Unlock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                          </div>
-                          <div className="font-mono text-xs sm:text-sm font-black text-emerald-950 tracking-tight flex items-center gap-0.5">
-                            <span className="text-emerald-700 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
-                            <span>{fullNumber.length === 10 ? `${fullNumber.slice(0, 5)} ${fullNumber.slice(5)}` : fullNumber}</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => copyToClipboard(fullNumber, driver.id)}
-                            className="p-1 rounded-md text-emerald-700 hover:text-emerald-950 hover:bg-emerald-100 transition-colors cursor-pointer"
-                            title="Copy Phone Number"
-                          >
-                            {copiedId === driver.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                          </button>
-                        </div>
-
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <a
-                            href={`tel:${fullNumber}`}
-                            className="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
-                          >
-                            <Phone className="w-3 h-3" />
-                            <span>Call</span>
-                          </a>
-                          <a
-                            href={`https://wa.me/${fullNumber.replace(/\D/g, "")}?text=Hello%20${encodeURIComponent(driver.name)}%2C%20I%20got%20your%20number%20via%20GoMyTruck%20for%20${encodeURIComponent(selectedCategory.label)}%20transport.`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1 bg-green-600 hover:bg-green-700 text-white text-[11px] sm:text-xs font-black px-2 sm:px-2.5 py-1.5 rounded-lg transition-all shadow-2xs active:scale-95"
-                          >
-                            <MessageSquare className="w-3 h-3" />
-                            <span>WA</span>
-                          </a>
-                        </div>
-                      </div>
-                    ) : (
-                      (() => {
-                        const { prefix, suffix, middle } = getPhoneDisplayParts(driver.phoneRaw, driver.phoneMasked);
-                        return (
-                          <div className="w-full py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl bg-gradient-to-r from-amber-50/90 via-orange-50/50 to-amber-100/70 border border-amber-200/90 shadow-2xs flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-2xs shrink-0">
-                                <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                              </div>
-                              <div className="flex items-center font-mono text-xs sm:text-sm font-black text-slate-900 tracking-tight">
-                                <span className="text-slate-400 text-[11px] sm:text-xs font-bold mr-0.5 select-none">+91</span>
-                                <span className="text-slate-900 font-black">{prefix}</span>
-                                <span className="mx-0.5 px-1 py-0.5 rounded select-none filter blur-[3.5px] text-slate-500 font-mono tracking-wider bg-amber-100/60 pointer-events-none inline-block text-[11px] sm:text-xs">
-                                  {middle}
-                                </span>
-                                <span className="text-slate-900 font-black">{suffix}</span>
-                              </div>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={handleRazorpayPayment}
-                              className="inline-flex items-center gap-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-lg shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
-                            >
-                              <span>Unlock (₹99)</span>
-                              <ChevronRight className="w-3 h-3" />
-                            </button>
-                          </div>
-                        );
-                      })()
-                    )}
-                  </div>
-                );
-              })}
+                    driver={driver}
+                    index={index}
+                    fullNumber={isUnlockedForUser ? unmaskedNumbers[driver.id] : null}
+                    copiedId={copiedId}
+                    selectedCategoryLabel={selectedCategory.label}
+                    onCopy={copyToClipboard}
+                    onUnlockClick={handleRazorpayPayment}
+                  />
+                ))
+              ) : (
+                <EmptyDriverSupplyNotice
+                  cityName={selectedCity.name}
+                  vehicleLabel={selectedCategory.label}
+                  isLoading={isLoadingDrivers}
+                  onChangeCity={() => {
+                    closeWorkerModal();
+                    setIsCityModalOpen(true);
+                  }}
+                />
+              )}
             </div>
 
             {/* Fixed Downside Sticky Action Bar (Price & Unlock Section) */}
@@ -1882,20 +1664,21 @@ export default function DirectContactPage() {
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xs text-slate-400 line-through font-semibold">₹500</span>
                     <span className="text-2xl sm:text-3xl font-black text-emerald-600">₹99</span>
                     <span className="text-[10px] sm:text-[11px] font-black text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                      Flat Fee
+                      Flat · Incl. GST
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 font-medium">
-                    Call 10 verified {vehicleCallTarget} · Zero broker commission
+                    {driversList.length > 0
+                      ? `Call ${driversList.length} verified ${vehicleCallTarget} · Zero broker commission`
+                      : `Verified ${vehicleCallTarget} · Zero broker commission`}
                   </p>
                 </div>
 
                 <div className="text-right hidden sm:block">
-                  <span className="text-[11px] font-bold text-slate-500">Traditional brokers:</span>
-                  <p className="text-xs font-black text-rose-600 line-through">₹500 – ₹2,000 commission</p>
+                  <span className="text-[11px] font-bold text-slate-500">Typical market broker fee:</span>
+                  <p className="text-xs font-black text-rose-700">₹500 – ₹2,000 / trip</p>
                 </div>
               </div>
 
@@ -1903,19 +1686,25 @@ export default function DirectContactPage() {
               {!isUnlockedForUser ? (
                 <button
                   type="button"
-                  disabled={isProcessing}
+                  disabled={isProcessing || driversList.length === 0}
                   onClick={handleRazorpayPayment}
-                  className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2.5 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-xl shadow-amber-300/80 hover:shadow-2xl transition-all active:scale-98 cursor-pointer text-center"
+                  className="w-full py-3.5 sm:py-4 px-6 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2.5 text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 shadow-xl shadow-amber-300/80 hover:shadow-2xl transition-all active:scale-98 cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <Zap className="w-5 h-5 fill-current animate-bounce shrink-0" />
-                  <span>{isProcessing ? "Processing..." : `Call 10 Verified ${vehicleCallTarget} — ₹99`}</span>
-                  <ArrowRight className="w-5 h-5 shrink-0" />
+                  <Zap className="w-5 h-5 fill-current shrink-0" />
+                  <span>
+                    {isProcessing
+                      ? "Processing..."
+                      : driversList.length === 0
+                        ? `No ${selectedCategory.label} drivers in ${selectedCity.name}`
+                        : `Call ${driversList.length} Verified ${vehicleCallTarget} — ₹99`}
+                  </span>
+                  {driversList.length > 0 && <ArrowRight className="w-5 h-5 shrink-0" />}
                 </button>
               ) : (
                 <div className="space-y-2">
                   <div className="w-full py-2 px-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-black text-xs flex items-center justify-center gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>All 10 Driver Contacts Unlocked &amp; Ready to Call!</span>
+                    <span>All Unlocked Driver Contacts Ready to Call!</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -1954,10 +1743,10 @@ export default function DirectContactPage() {
                 <span>Razorpay Live Secure Checkout</span>
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
-                Call 10 Verified {vehicleCallTarget}
+                Call Verified {vehicleCallTarget}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Verified <strong>{vehicleCallTarget}</strong> in <strong>{selectedCity.name}</strong> · Flat ₹99
+                Verified <strong>{vehicleCallTarget}</strong> in <strong>{selectedCity.name}</strong> · Flat ₹99 (Incl. 18% GST)
               </p>
               <button
                 type="button"
@@ -1975,11 +1764,11 @@ export default function DirectContactPage() {
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
                 <div className="flex justify-between items-center text-slate-900 font-black text-sm">
                   <span>Direct Driver Contact Fee</span>
-                  <span className="text-emerald-700 text-base font-black">₹99.00</span>
+                  <span className="text-emerald-700 text-base font-black">₹99.00 (Incl. GST)</span>
                 </div>
                 <div className="flex justify-between items-center text-xs text-slate-500 mt-1">
-                  <span>Traditional Broker Commission</span>
-                  <span className="line-through text-rose-500 font-bold">₹500 – ₹2,000</span>
+                  <span>Typical Market Broker Commission</span>
+                  <span className="text-rose-700 font-bold">₹500 – ₹2,000 / trip</span>
                 </div>
                 <div className="border-t border-slate-200/80 mt-2.5 pt-2 flex justify-between items-center text-xs">
                   <span className="text-slate-600 font-semibold">Total Payable (One-Time)</span>

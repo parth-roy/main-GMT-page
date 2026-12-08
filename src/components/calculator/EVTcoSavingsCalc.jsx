@@ -155,7 +155,7 @@ export default function EVTcoSavingsCalc({ className = "" }) {
 
           <div className="pt-2">
             <a
-              href="https://wa.me/916291957542?text=Namaskar!%20I%20am%20interested%20in%20GoMyTruck%20EV%20fleet%20solutions%20and%20charging%20SaaS"
+              href="https://wa.me/919331488999?text=Namaskar!%20I%20am%20interested%20in%20GoMyTruck%20EV%20fleet%20solutions%20and%20charging%20SaaS"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-center text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group"

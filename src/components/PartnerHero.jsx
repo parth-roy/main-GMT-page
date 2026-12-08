@@ -143,7 +143,7 @@ export default function PartnerHero({ isFleetOwner = false }) {
               {isFleetOwner ? (
                 <>
                   Connect your 14ft, 20ft, 32ft container trucks, Tata Ace, or pickups directly to verified industrial consignors across India.{" "}
-                  <strong className="text-emerald-700 font-bold">0% broker cuts</strong>, high-frequency loads, and guaranteed digital settlements.
+                  <strong className="text-emerald-700 font-bold">0% broker cuts</strong>, high-frequency loads, and direct digital shipper settlements.
                 </>
               ) : (
                 <>

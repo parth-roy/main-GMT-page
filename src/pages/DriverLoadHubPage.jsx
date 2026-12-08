@@ -88,7 +88,7 @@ export default function DriverLoadHubPage() {
   const pageFaqs = [
     {
       question: `How do I get commercial ${vehicle.shortName} loads in ${cityName}?`,
-      answer: `Commercial truck drivers and fleet owners can attach their ${vehicle.name} with GoMyTruck for a flat ₹99 90-day subscription. You receive instant SMS and push notifications for loads matching your vehicle type and operating zones in ${cityName}, with direct customer phone numbers.`
+      answer: `Commercial truck drivers and fleet owners can register their ${vehicle.name} with GoMyTruck for free with zero security deposits. You receive notifications for loads matching your vehicle type and operating zones in ${cityName}, plus direct customer calls.`
     },
     {
       question: `Does GoMyTruck deduct commission on my trips in ${cityName}?`,
@@ -104,7 +104,7 @@ export default function DriverLoadHubPage() {
     },
     {
       question: `Can customers hire my ${vehicle.shortName} directly?`,
-      answer: `Yes. GoMyTruck allows shippers to unlock 10 verified driver phone numbers in ${cityName} for a flat ₹99 fee. Shippers will call you directly on your registered mobile number for load bookings.`
+      answer: `Yes. GoMyTruck allows shippers to unlock verified driver phone numbers in ${cityName} for a flat ₹99 (incl. GST) fee. Shippers call you directly on your registered mobile number with 0% trip commission deducted.`
     }
   ];
 
@@ -134,7 +134,7 @@ export default function DriverLoadHubPage() {
         "name": cityName,
         "addressRegion": state
       },
-      "description": `Commercial load matching and vehicle attachment service for ${vehicle.name} drivers in ${cityName}. Flat ₹99 90-day subscription with zero brokerage on direct trips.`
+      "description": `Commercial load matching and free vehicle attachment for ${vehicle.name} drivers in ${cityName}. Zero security deposit and 0% trip commission on direct shipper calls.`
     },
     {
       "@context": "https://schema.org",
@@ -151,8 +151,9 @@ export default function DriverLoadHubPage() {
     <div className="bg-white min-h-screen font-sans">
       <SEOHead
         title={`${vehicle.name} Loads in ${cityName} | Driver Jobs & Vehicle Attach | GoMyTruck`}
-        description={`Find commercial ${vehicle.name} loads in ${cityName}, ${state}. Attach your vehicle for ₹99 (90 days). Zero broker commission, direct shipper phone calls, and daily trips.`}
+        description={`Find commercial ${vehicle.name} loads in ${cityName}, ${state}. Free driver registration, 0% commission on direct shipper calls, and verified local load alerts.`}
         canonical={canonicalPath}
+        noIndex={!["West Bengal", "Karnataka"].includes(state)}
         keywords={`${vehicle.shortName} loads ${cityName}, attach ${vehicle.slug} ${cityName}, truck driver jobs ${cityName}, ${vehicle.name} transport work ${cityName}`}
         jsonLd={jsonLd}
       />

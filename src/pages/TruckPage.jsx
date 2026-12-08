@@ -46,11 +46,6 @@ export default function TruckPage() {
       "description": "Mini truck and Tata Ace on rent for local goods transport.",
       "image": "https://gomytruck.com/mini_truck.webp",
       "brand": { "@type": "Brand", "name": "GoMyTruck" },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "124"
-      },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "INR",

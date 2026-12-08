@@ -1,60 +1,49 @@
 # Cancellation & Refund Policy
 
 **Effective Date:** July 9, 2026  
-**Last Updated:** July 9, 2026
+**Last Updated:** December 2026
 
-At GoMyTruck, we strive to ensure that our logistics and workforce services are reliable for everyone. To maintain a fair marketplace, we enforce the following cancellation policies.
+At GoMyTruck (operated by Parther Technologies Private Limited), we strive to keep both **Direct Driver Connect contact passes** and **managed truck bookings** transparent and fair.
 
 ---
 
-## 1. Customer Cancellations
+## 1. ₹99 Direct Driver Connect Pass — Refund & Replacement Policy
 
-Customers may cancel a booking at any time via the GoMyTruck Customer App. However, cancellation fees may apply depending on the timing:
+The **₹99 (incl. 18% GST)** Direct Driver Connect fee unlocks direct commercial owner-driver phone numbers for the selected city hub and vehicle class.
+
+**A. Eligible Refund / Replacement Scenarios:**
+- **Zero Reachable Drivers / Wrong Supply:** If unlocked driver numbers in your pass are switched off, unreachable, out of the selected city hub, or belong to the wrong vehicle category and fail to provide valid active transport quotes within **30 minutes** of unlock, you are eligible for either:
+  1. **Free Replacement Contacts** in nearby active hubs, or
+  2. **100% Full Refund of ₹99** back to your original UPI/card payment source.
+- **Duplicate / Failed Payment Debit:** Any duplicate Razorpay/UPI charge where money is debited twice or unlock entitlement did not activate is refunded in full.
+
+**B. How to Claim & Refund Timeline:**
+- Email **support@gomytruck.com** or WhatsApp **+91 93314 88999** with your registered mobile number and Razorpay Payment ID / Order Reference within **24 hours** of unlock.
+- Approved Direct Contact Pass refunds are initiated back to your original payment method within **5–7 business days** (UPI refunds typically settle faster depending on the issuing bank).
+
+---
+
+## 2. Managed Booking Customer Cancellations
+
+Customers may cancel a managed booking at any time via the GoMyTruck Customer App. Cancellation charges depend on dispatch status:
 
 **A. Free Cancellation:**
-- You can cancel your booking free of charge within **5 minutes** of a Driver or Workforce Partner accepting the job.
-- You can cancel free of charge at any time if the Partner has not yet accepted the booking.
+- Cancel free of charge within **5 minutes** of a Driver or Partner accepting the job, or at any time before Partner acceptance.
 
-**B. Late Cancellation Fee:**
-- If you cancel **more than 5 minutes** after a Partner has accepted the job and is en route to your location, a Late Cancellation Fee will be charged. 
-- This fee compensates the Partner for their time and fuel. The fee amount will be displayed in the app prior to confirming your cancellation.
-
-**C. No-Show Fee:**
-- If the Partner arrives at the pick-up location and you do not respond to calls or messages for more than 15 minutes, the Partner may mark the trip as a "Customer No-Show."
-- In this event, you will be charged a No-Show Fee, and the booking will be cancelled.
+**B. Late Cancellation & No-Show Fee:**
+- If you cancel **more than 5 minutes** after a Partner has accepted and is en route, a Late Cancellation Fee shown in the app applies to compensate fuel and travel time.
+- If the Partner arrives at pickup and receives no response for **15+ minutes**, the trip may be marked "Customer No-Show" and settled per trip rules.
 
 ---
 
-## 2. Driver & Workforce Cancellations
+## 3. Driver & Partner Cancellations
 
-As independent contractors, Partners have the right to accept or decline jobs. However, once a job is accepted, the Customer relies on your prompt arrival.
-
-**A. Valid Partner Cancellations:**
-- Partners may cancel a trip without penalty if the Customer is unreachable at the pick-up location for more than 15 minutes.
-- Partners may cancel if the goods to be transported are hazardous, illegal, or exceed the declared capacity/weight.
-
-**B. Penalties for High Cancellation Rates:**
-- Cancelling a job shortly after accepting it—without a valid reason—negatively impacts the Customer experience.
-- If a Partner cancels a high percentage of accepted jobs, their platform rating and "Acceptance Rate" metric will drop.
-- Consistent, unjustified cancellations may result in temporary suspension or permanent deactivation of the Partner’s account.
+- **Valid Cancellations:** Partners may cancel without penalty if the Customer is unreachable for 15+ minutes or if goods are hazardous, illegal, or exceed declared weight.
+- **Unjustified Cancellations:** High cancellation rates reduce Partner visibility and may lead to suspension.
 
 ---
 
-## 3. Refunds and Adjustments
+## 4. Platform-Initiated Cancellations & Disputed Charges
 
-**A. Pre-Paid Bookings:**
-If you pre-paid for a booking via Razorpay or UPI and the booking was cancelled under a "Free Cancellation" scenario, your funds will be fully refunded to your original payment method within 5-7 business days.
-
-**B. Disputed Charges:**
-If you believe you were unfairly charged a Cancellation or No-Show Fee, you may dispute the charge via the Support section in the GoMyTruck app within 48 hours of the incident. We will review GPS logs and communication history to make a fair determination.
-
----
-
-## 4. Platform-Initiated Cancellations
-
-GoMyTruck reserves the right to automatically cancel a booking if:
-- No Drivers or Workforce Partners are available in the requested area.
-- The booking violates our Terms & Conditions.
-- Suspicious or fraudulent activity is detected on the account.
-
-In these instances, Customers will not be charged, and any pre-paid amounts will be fully refunded.
+- If GoMyTruck cancels a pre-paid booking due to non-availability or platform checks, any pre-paid advance is **100% refunded within 5–7 business days**.
+- Disputed fees may be raised within **48 hours** via **support@gomytruck.com** (+91 93314 88999).

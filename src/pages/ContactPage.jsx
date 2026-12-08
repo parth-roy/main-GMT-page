@@ -17,14 +17,14 @@ const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'GoMyTruck',
-  telephone: '+916291957542',
-  email: 'admin@gomytruck.com',
+  telephone: '+919331488999',
+  email: 'support@gomytruck.com',
   url: 'https://gomytruck.com',
   address: [
     {
       '@type': 'PostalAddress',
       name: 'West Bengal Office (Registered HQ)',
-      streetAddress: 'Chiriyamore, Barrackpore',
+      streetAddress: '1/2 Bhattacharjee Para, Chiriyamore, Barrackpore',
       addressLocality: 'North 24 Parganas',
       addressRegion: 'West Bengal',
       postalCode: '700120',
@@ -51,9 +51,9 @@ const localBusinessSchema = {
   ],
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+916291957542',
+    telephone: '+919331488999',
     contactType: 'customer support',
-    availableLanguage: ['English', 'Bengali', 'Hindi'],
+    availableLanguage: ['English', 'Bengali', 'Hindi', 'Kannada'],
   },
 };
 
@@ -258,13 +258,13 @@ export default function ContactPage() {
                   </p>
                 </div>
                 <a
-                  href="mailto:admin@gomytruck.com"
+                  href="mailto:support@gomytruck.com"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-6 text-base shadow-md shadow-slate-800/30 hover:shadow-slate-800/50 transition-all duration-200 group-hover:scale-[1.02]"
                 >
                   <Mail size={20} />
                   Email Us
                 </a>
-                <p className="text-xs text-slate-400">admin@gomytruck.com</p>
+                <p className="text-xs text-slate-400">support@gomytruck.com</p>
               </div>
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function ContactPage() {
                     West Bengal Office (Registered HQ)
                   </span>
                   <address className="not-italic text-slate-200 leading-relaxed text-sm">
-                    Chiriyamore, Barrackpore<br />
+                    1/2 Bhattacharjee Para, Chiriyamore, Barrackpore<br />
                     North 24 Parganas<br />
                     West Bengal – 700120, India
                   </address>
@@ -347,8 +347,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-xs text-slate-400 font-medium uppercase tracking-wider mb-1">Email</p>
-                <a href="mailto:admin@gomytruck.com" className="text-white font-semibold hover:text-brand-300 transition-colors text-sm">
-                  admin@gomytruck.com
+                <a href="mailto:support@gomytruck.com" className="text-white font-semibold hover:text-brand-300 transition-colors text-sm">
+                  support@gomytruck.com
                 </a>
               </div>
             </div>

@@ -12,7 +12,7 @@ export default function PartnerTermsPage() {
       <div className="bg-slate-50 min-h-screen py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white shadow-sm rounded-2xl p-8 md:p-12 mt-12">
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Fleet Partner Terms</h1>
-          <p className="text-sm text-slate-500 mb-8">Last updated: June 2026</p>
+          <p className="text-sm text-slate-500 mb-8">Last updated: December 2026</p>
 
           <div className="prose prose-blue max-w-none text-slate-700">
             <p>
@@ -29,9 +29,9 @@ export default function PartnerTermsPage() {
               Partners operate as independent contractors. Nothing in these terms creates an employer-employee relationship, partnership, or joint venture between GoMyTruck and the Partner.
             </p>
 
-            <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">3. Lead Generation and Payouts</h2>
+            <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">3. Direct Connect Consent (DPDP Act 2023) &amp; Platform Fees</h2>
             <p>
-              GoMyTruck acts as a lead generation and marketplace platform. Earning estimates provided in marketing materials (e.g., "Earn up to ₹45,000") are projections based on high-performance metrics and are not guaranteed minimum incomes. Payouts, commissions, and platform fees will be calculated as per the active rate card.
+              Partner onboarding on GoMyTruck is free with zero security deposit. By onboarding your DL, RC, and vehicle details, you expressly consent under Section 6 of the DPDP Act 2023 to display a masked preview in your selected city hub and reveal your unmasked phone number strictly to paying shippers who unlock Direct Driver Connect. GoMyTruck charges <strong>0% trip commission</strong> on direct freight deals negotiated with shippers; optional managed bookings carry transparent flat platform fees disclosed before acceptance. Earning projections depend on completed trips and are never guaranteed minimums.
             </p>
 
             <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">4. Zero Tolerance Policy</h2>
@@ -46,8 +46,9 @@ export default function PartnerTermsPage() {
 
             <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">Contact</h2>
             <p>
-              Fleet Onboarding Support: fleet@gomytruck.com<br/>
-              <strong>West Bengal Office (Registered HQ):</strong> Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+              Partner Support: support@gomytruck.com · +91 93314 88999<br/>
+              Privacy &amp; Delisting: privacy@gomytruck.com<br/>
+              <strong>West Bengal Office (Registered HQ):</strong> 1/2 Bhattacharjee Para, Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India<br/>
               <strong>Karnataka Office (Bengaluru):</strong> No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102
             </p>
           </div>

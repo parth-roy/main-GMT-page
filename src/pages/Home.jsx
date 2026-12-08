@@ -10,7 +10,6 @@ import { useCity } from '../context/CityContext';
 import { ALL_SEO_VEHICLES } from '../lib/vehicles';
 import GovtIntegrationsBar from '../components/trust/GovtIntegrationsBar';
 import FlatFeeVsCommissionCalc from '../components/calculator/FlatFeeVsCommissionCalc';
-import Guarantee48hBadge from '../components/trust/Guarantee48hBadge';
 import { OFFICE_POSTAL_ADDRESS_SCHEMAS } from '../constants/offices';
 
 const homeSchema = [
@@ -21,7 +20,7 @@ const homeSchema = [
     "name": "GoMyTruck",
     "url": "https://gomytruck.com",
     "logo": "https://gomytruck.com/go-my-truck-logo.png",
-    "contactPoint": { "@type": "ContactPoint", "telephone": "+91-6291957542", "contactType": "customer support" },
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+91-9331488999", "contactType": "customer support" },
     "address": OFFICE_POSTAL_ADDRESS_SCHEMAS
   },
   {
@@ -61,19 +60,16 @@ export default function Home({ selectedService, setSelectedService, onOpenEstima
     setSelectedService(null)
   }, [setSelectedService])
 
-  const dynamicTitle = currentCity?.name && currentCity.name !== 'Kolkata'
-    ? `Online Truck Booking & Goods Transport in ${currentCity.name} | GoMyTruck`
-    : "India's Most Transparent Freight Marketplace | GoMyTruck";
+  const homepageTitle = "India's Most Transparent Freight Marketplace | GoMyTruck";
 
-  const dynamicDescription = currentCity?.name && currentCity.name !== 'Kolkata'
-    ? `Book mini trucks, Tata Ace, FTL, PTL and intercity goods transport across ${currentCity.name} and ${currentCity.state || 'India'}. Verified drivers, transparent pricing, no hidden broker markups.`
-    : "Book mini trucks, FTL, PTL and intercity goods transport across Eastern India. Transparent pricing, no hidden fees, verified drivers in Kolkata, Dankuni, Howrah, Durgapur.";
+  const homepageDescription =
+    "Book mini trucks, FTL, PTL and intercity goods transport across India. Verified commercial drivers, transparent pricing, and zero broker commission markups.";
 
   return (
     <>
       <SEOHead
-        title={dynamicTitle}
-        description={dynamicDescription}
+        title={homepageTitle}
+        description={homepageDescription}
         canonical="/"
         keywords="online truck booking, book truck online, hire truck for goods, truck booking near me, transport service near me, goods transport services, mini truck booking near me, tata ace on rent, pickup truck booking, FTL transport services, part load transport, goods carrier near me, truck booking Kolkata, truck booking West Bengal, transparent freight marketplace, Dankuni logistics, intercity truck booking"
         jsonLd={homeSchema}
@@ -147,25 +143,22 @@ export default function Home({ selectedService, setSelectedService, onOpenEstima
               India's Transparent Logistics Revolution
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-              Zero Percentage Commission. Flat ₹99 / ₹249 per Trip. <br className="hidden sm:inline" />
+              Zero Percentage Commission. Flat ₹99 Direct Connect. <br className="hidden sm:inline" />
               <span className="text-brand-600">Keep 100% of Your Freight Earnings.</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              While conventional aggregator platforms take 15% to 20% cut from every load, GoMyTruck charges only a nominal flat fee. Drivers and fleet owners save lakhs annually, backed by government-grade VAHAN, ULIP, and TReDS integrations.
+              While conventional aggregator platforms deduct 15% to 20% commission per trip, GoMyTruck lets shippers unlock direct verified driver contacts for a flat ₹99 (incl. GST) — with 0% trip commission taken from driver earnings. Managed fleet facilitation (₹99 LCV / ₹249 HCV) is completely transparent.
             </p>
           </div>
 
           {/* Interactive Flat Fee vs Commission Take-Home Calculator */}
           <FlatFeeVsCommissionCalc />
 
-          {/* 48-Hour Priority Load Guarantee Safe Harbor */}
-          <Guarantee48hBadge />
-
-          {/* 4 Strategic Pillars Grid */}
+          {/* 4 Strategic Asset-Light Pillars Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
-            {/* Card 1: Driver MEG */}
+            {/* Card 1: Direct Driver Matchmaking */}
             <Link
-              to="/minimum-earnings-guarantee"
+              to="/direct-driver-contact"
               className="p-5 sm:p-6 rounded-3xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 transition-all flex flex-col justify-between group shadow-2xs"
             >
               <div>
@@ -173,24 +166,24 @@ export default function Home({ selectedService, setSelectedService, onOpenEstima
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md inline-block mb-1">
-                  Code on Social Security 2020
+                  Zero-Broker Matchmaking
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-emerald-800">
-                  ₹25,000 MEG Guarantee
+                  Direct Driver Connect
                 </h3>
                 <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                  For driver-owned Tata Ace vehicles. Maintain 26 days login and 90% ping acceptance for total income security.
+                  Connect directly with DL &amp; RC verified commercial drivers for a flat ₹99 (incl. GST) unlock fee — 0% commission per trip.
                 </p>
               </div>
               <div className="mt-5 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-emerald-700 group-hover:text-emerald-800">
-                <span>Apply for MEG</span>
+                <span>Browse Verified Drivers</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
 
-            {/* Card 2: Fleet Attachment */}
+            {/* Card 2: Owner-Driver Partner Onboarding */}
             <Link
-              to="/fleet-attachment"
+              to="/driver-partner"
               className="p-5 sm:p-6 rounded-3xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 transition-all flex flex-col justify-between group shadow-2xs"
             >
               <div>
@@ -198,17 +191,17 @@ export default function Home({ selectedService, setSelectedService, onOpenEstima
                   <Truck className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-md inline-block mb-1">
-                  Commercial Fleets
+                  Driver &amp; Fleet Partners
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-800">
-                  ₹5,000 FASTag Credit
+                  0% Commission Onboarding
                 </h3>
                 <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                  Attach 5+ trucks (14ft to 32ft) to receive upfront FASTag toll credit, 30-day warehouse rolling contracts, and 15-day payouts.
+                  Attach Tata Ace, pickups, 14ft, or 32ft vehicles, negotiate direct freight rates with shippers, and settle directly.
                 </p>
               </div>
               <div className="mt-5 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-blue-700 group-hover:text-blue-800">
-                <span>Attach Your Fleet</span>
+                <span>Attach Your Vehicle</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>

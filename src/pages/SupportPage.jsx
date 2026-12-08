@@ -23,10 +23,10 @@ export default function SupportPage() {
     {
       icon: Mail,
       title: 'Email Support',
-      detail: 'admin@gomytruck.com',
+      detail: 'support@gomytruck.com',
       sub: 'Response time varies with enquiry volume',
       color: 'bg-emerald-50 text-emerald-600',
-      action: 'mailto:admin@gomytruck.com'
+      action: 'mailto:support@gomytruck.com'
     },
     {
       icon: LifeBuoy,

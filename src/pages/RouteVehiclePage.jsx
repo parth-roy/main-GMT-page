@@ -76,7 +76,7 @@ export default function RouteVehiclePage() {
   const pageFaqs = [
     {
       question: `How much does a ${vehicle.name} cost from ${originName} to ${destName}?`,
-      answer: `Estimated freight for a ${vehicle.name} from ${originName} to ${destName} (${distanceKm} km) is approximately ₹${estimatedFreight.toLocaleString("en-IN")}, including highway tolls (~₹${estimatedTolls}). GoMyTruck operates on a flat 5% platform commission with zero broker markups.`
+      answer: `Estimated freight for a ${vehicle.name} from ${originName} to ${destName} (${distanceKm} km) is approximately ₹${estimatedFreight.toLocaleString("en-IN")}, including highway tolls (~₹${estimatedTolls}). GoMyTruck connects shippers directly with verified drivers via Direct Connect (₹99 incl. GST, 0% trip commission) with zero broker markups.`
     },
     {
       question: `What is the transit time from ${originName} to ${destName} for commercial trucks?`,
@@ -88,7 +88,7 @@ export default function RouteVehiclePage() {
     },
     {
       question: `How do I get direct phone numbers of drivers operating ${originName} to ${destName}?`,
-      answer: `Through GoMyTruck Direct Driver Connect, you can unlock the verified contact numbers of 10 commercial drivers and fleet owners active on the ${originName} to ${destName} corridor for a flat one-time fee of ₹99.`
+      answer: `Through GoMyTruck Direct Driver Connect, you can unlock verified contact numbers of commercial drivers and fleet owners active on the ${originName} to ${destName} corridor for a flat ₹99 (incl. GST) fee with 0% trip commission.`
     },
     {
       question: `What paperwork is required for commercial transport from ${originName} to ${destName}?`,
@@ -101,6 +101,9 @@ export default function RouteVehiclePage() {
     return dfcSlugs.includes(corridor?.originSlug) || dfcSlugs.includes(corridor?.destSlug);
   }, [corridor]);
 
+  const isActiveSupplyCorridor =
+    ["West Bengal", "Karnataka"].includes(corridor.originState) ||
+    ["West Bengal", "Karnataka"].includes(corridor.destState);
   const isThinRoute = !corridor.highway || distanceKm < 15;
 
   const jsonLd = [
@@ -119,7 +122,7 @@ export default function RouteVehiclePage() {
       "@type": "TransportationService",
       "name": `${originName} to ${destName} ${vehicle.name} Transport`,
       "image": `https://gomytruck.com${vehicle.image}`,
-      "telephone": "+91-6291957542",
+      "telephone": "+91-9331488999",
       "serviceType": "Intercity Commercial Freight",
       "areaServed": [
         { "@type": "City", "name": originName },
@@ -136,8 +139,8 @@ export default function RouteVehiclePage() {
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": `10 Direct Driver Numbers for ${originName} to ${destName} (${vehicle.name})`,
-      "description": `Direct mobile numbers of 10 verified commercial drivers active on the ${originName} to ${destName} highway corridor. Flat ₹99 fee with zero broker margin.`,
+      "name": `Direct Driver Numbers for ${originName} to ${destName} (${vehicle.name})`,
+      "description": `Direct mobile numbers of verified commercial drivers active on the ${originName} to ${destName} highway corridor. Flat ₹99 (incl. GST) fee with zero broker margin.`,
       "image": `https://gomytruck.com${vehicle.image}`,
       "offers": {
         "@type": "Offer",
@@ -167,7 +170,7 @@ export default function RouteVehiclePage() {
         canonical={canonicalPath}
         keywords={`${originName} to ${destName} truck, ${vehicle.shortName} ${originName} ${destName}, freight rate ${originName} to ${destName}, book ${vehicle.slug} intercity`}
         jsonLd={jsonLd}
-        noindex={isThinRoute}
+        noIndex={isThinRoute || !isActiveSupplyCorridor}
       />
 
       {/* Hero: Light-Mode Homepage-Styled Architecture with 3 Buttons & Floating Card */}
@@ -339,12 +342,12 @@ export default function RouteVehiclePage() {
                   const directCorridors = POPULAR_CORRIDORS.filter(c => 
                     (c.originSlug === corridor.originSlug || c.destSlug === corridor.originSlug) && c.slug !== corridor.slug
                   );
-                  const displayCorridors = directCorridors.length >= 3
-                    ? directCorridors.slice(0, 3)
-                    : [
-                        ...directCorridors,
-                        ...POPULAR_CORRIDORS.filter(c => c.slug !== corridor.slug && !directCorridors.some(dc => dc.slug === c.slug))
-                      ].slice(0, 3);
+                  const stateCorridors = POPULAR_CORRIDORS.filter(c =>
+                    (c.originState === corridor.originState || c.destState === corridor.originState) &&
+                    c.slug !== corridor.slug &&
+                    !directCorridors.some(dc => dc.slug === c.slug)
+                  );
+                  const displayCorridors = [...directCorridors, ...stateCorridors].slice(0, 3);
                   return displayCorridors.map((sc, i) => (
                     <Link
                       key={sc.slug || i}

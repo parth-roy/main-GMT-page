@@ -1,5 +1,5 @@
 # ==============================================================================
-# GoMyTruck Robots.txt — Pan-India Logistics & Freight Platform
+# GoMyTruck Robots.txt — Logistics & Freight Matchmaking Platform
 # Canonical Sitemap Index: https://gomytruck.com/sitemap.xml
 # ==============================================================================
 
@@ -7,35 +7,100 @@ User-agent: Googlebot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
 User-agent: Bingbot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
-User-agent: Google-Extended
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
-User-agent: PerplexityBot
+User-agent: GPTBot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
 User-agent: Applebot
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
 Disallow: /search*
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /reveal/
+Disallow: /*?city=*
+Disallow: /*&vehicle=*
 
 Sitemap: https://gomytruck.com/sitemap.xml

@@ -227,7 +227,8 @@ export default function PrivacyPolicyPage() {
                   <li><strong>Access:</strong> You can view all your personal data within the app (Profile → My Documents, Earnings, Trip History).</li>
                   <li><strong>Correction:</strong> You can update your name and profile photo at any time from the Profile screen.</li>
                   <li><strong>Revoke Location:</strong> You can revoke background location permission in your phone's Settings at any time. Note: this will prevent trip tracking.</li>
-                  <li><strong>Account & Data Deletion:</strong> To permanently delete your account and all associated data, email us at <a href="mailto:support@gomytruck.com" style={{ color: "#2563EB" }}>support@gomytruck.com</a> with subject "Delete My Account". We will process your request within 30 days.</li>
+                  <li><strong>Unconverted Checkout Queries:</strong> Mobile numbers entered in incomplete checkouts without payment or explicit WhatsApp opt-in are purged after 90 days.</li>
+                  <li><strong>Account & Data Deletion:</strong> To permanently delete your account or opt out, email us at <a href="mailto:privacy@gomytruck.com" style={{ color: "#2563EB" }}>privacy@gomytruck.com</a> with subject "Delete My Account". We will process your request within 30 days.</li>
                 </ul>
                 <div style={{ background: "#EFF6FF", borderLeft: "4px solid #2563EB", borderRadius: "0 10px 10px 0", padding: "16px 20px", margin: "16px 0", fontSize: "14px", color: "#1B3B6F" }}>
                   <strong>Data Deletion Request:</strong> You can also submit a deletion request at <a href="mailto:support@gomytruck.com" style={{ color: "#2563EB" }}>support@gomytruck.com</a>
@@ -256,9 +257,9 @@ export default function PrivacyPolicyPage() {
         {/* Contact card */}
         <div style={{ background: "linear-gradient(135deg, #0A1628, #1B3B6F)", color: "#fff", borderRadius: "16px", padding: "36px 40px", marginBottom: "24px", textAlign: "center" }}>
           <h2 style={{ color: "#fff", fontSize: "22px", fontWeight: 800, marginBottom: "10px" }}>Questions or Data Requests?</h2>
-          <p style={{ color: "rgba(255,255,255,0.75)", marginBottom: "20px" }}>For privacy concerns, data access requests, or account deletion, please reach out to us.</p>
-          <a href="mailto:support@gomytruck.com" style={{ display: "inline-block", background: "#2563EB", color: "#fff", textDecoration: "none", padding: "12px 28px", borderRadius: "10px", fontWeight: 700, fontSize: "15px" }}>
-            support@gomytruck.com
+          <p style={{ color: "rgba(255,255,255,0.75)", marginBottom: "20px" }}>For privacy concerns, DPDP consent withdrawal, data access requests, or account deletion, reach our Grievance Officer (+91 93314 88999 · Barrackpore, WB).</p>
+          <a href="mailto:privacy@gomytruck.com" style={{ display: "inline-block", background: "#2563EB", color: "#fff", textDecoration: "none", padding: "12px 28px", borderRadius: "10px", fontWeight: 700, fontSize: "15px" }}>
+            privacy@gomytruck.com
           </a>
         </div>
 

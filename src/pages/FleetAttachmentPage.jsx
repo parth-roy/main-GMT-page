@@ -45,7 +45,7 @@ export default function FleetAttachmentPage() {
       }),
     }).catch(() => {})
 
-    window.open(`https://wa.me/916291957542?text=${encodeURIComponent(msg)}`, "_blank")
+    window.open(`https://wa.me/919331488999?text=${encodeURIComponent(msg)}`, "_blank")
   }
 
   return (

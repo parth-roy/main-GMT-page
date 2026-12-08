@@ -58,8 +58,8 @@ export default function Footer({ onScrollToSection }) {
     { label: "Truck Booking Barrackpore",    to: "/barrackpore/truck-booking" },
     { label: "Pickup Truck Near Me",         to: "/kolkata/pickup-truck-booking" },
     { label: "GoMyTruck Verified",           to: "/gomytruck-verified" },
-    { label: "₹25,000 MEG Driver Guarantee", to: "/minimum-earnings-guarantee" },
-    { label: "Fleet Attachment ₹5,000 FASTag", to: "/fleet-attachment" },
+    { label: "Direct Driver Contact",        to: "/direct-driver-contact" },
+    { label: "Driver Onboarding",            to: "/driver-onboarding" },
     { label: "Enterprise Dispatch (DMP)",    to: "/enterprise-dispatch" },
     { label: "Tata Ace EV Fleet Solutions",  to: "/ev-fleet-solutions" },
   ]
@@ -169,8 +169,8 @@ export default function Footer({ onScrollToSection }) {
               <div className="space-y-4">
                 <h4 className="text-white font-bold text-sm tracking-wide">Partner Programs</h4>
                 <ul className="space-y-3">
-                  <li><Link to="/minimum-earnings-guarantee" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors text-[13px]" title="₹25,000 Minimum Earnings Guarantee for Drivers">₹25,000 Driver MEG</Link></li>
-                  <li><Link to="/fleet-attachment" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-gray-400 hover:text-white transition-colors text-[13px] font-medium" title="Attach fleet & get ₹5,000 FASTag credit">Fleet Attachment Bonus</Link></li>
+                  <li><Link to="/direct-driver-contact" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors text-[13px]" title="Direct Driver Contact Directory">Direct Driver Connect</Link></li>
+                  <li><Link to="/driver-onboarding" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-gray-400 hover:text-white transition-colors text-[13px] font-medium" title="Online Driver Onboarding & KYC">Driver Onboarding</Link></li>
                   <li><Link to="/enterprise-dispatch" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-gray-400 hover:text-white transition-colors text-[13px] font-medium" title="B2B Dispatch Management Platform & TReDS">Enterprise DMP</Link></li>
                   <li><Link to="/ev-fleet-solutions" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-gray-400 hover:text-white transition-colors text-[13px] font-medium" title="Tata Ace EV Fleet Management & TCO Savings">EV Fleet Solutions</Link></li>
                   <li><Link to="/driver-partner" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-gray-400 hover:text-white transition-colors text-[13px] font-medium" title="Driver partner attachment">Driver Partner Program</Link></li>
@@ -242,7 +242,7 @@ export default function Footer({ onScrollToSection }) {
                   West Bengal Office (Registered HQ)
                 </span>
                 <p className="text-gray-400">
-                  Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                  1/2 Bhattacharjee Para, Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
                 </p>
               </div>
               <div className="rounded-lg border border-gray-800 bg-[#141414] p-3">
@@ -254,7 +254,9 @@ export default function Footer({ onScrollToSection }) {
                 </p>
               </div>
             </div>
-            <p className="pt-1 text-gray-400 font-medium">Email: <a href="mailto:admin@gomytruck.com" className="hover:text-gray-300 transition-colors">admin@gomytruck.com</a></p>
+            <p className="pt-1 text-gray-400 font-medium">
+              Support: <a href="tel:+919331488999" className="hover:text-gray-300 transition-colors">+91 93314 88999</a> · Email: <a href="mailto:support@gomytruck.com" className="hover:text-gray-300 transition-colors">support@gomytruck.com</a> · Privacy: <a href="mailto:privacy@gomytruck.com" className="hover:text-gray-300 transition-colors">privacy@gomytruck.com</a>
+            </p>
             <p className="text-gray-600">
               GoMyTruck connects customers with independent logistics partners. Coverage, assignment, price and service scope are confirmed for each booking.
             </p>

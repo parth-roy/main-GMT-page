@@ -1,15 +1,22 @@
+export const COMPANY_LEGAL_NAME = "Parther Technologies Private Limited";
+export const COMPANY_CIN = "U62099WR2026PTC293183";
+export const CANONICAL_PHONE = "+919331488999";
+export const CANONICAL_PHONE_DISPLAY = "+91 93314 88999";
+export const CANONICAL_EMAIL = "support@gomytruck.com";
+export const PRIVACY_EMAIL = "privacy@gomytruck.com";
+
 export const COMPANY_OFFICES = [
   {
     key: "west-bengal",
     badge: "West Bengal Office (Registered HQ)",
     shortLabel: "Barrackpore, West Bengal",
-    streetAddress: "Chiriyamore, Barrackpore",
+    streetAddress: "1/2 Bhattacharjee Para, Chiriyamore, Barrackpore",
     addressLocality: "North 24 Parganas",
     addressRegion: "West Bengal",
     postalCode: "700120",
     addressCountry: "IN",
     fullAddress:
-      "Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India",
+      "1/2 Bhattacharjee Para, Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India",
   },
   {
     key: "karnataka",

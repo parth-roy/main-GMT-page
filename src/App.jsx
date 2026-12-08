@@ -22,8 +22,6 @@ const EnterprisePage = lazy(() => import("./pages/EnterprisePage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
 const SupportPage = lazy(() => import("./pages/SupportPage"))
 const DriversPage = lazy(() => import("./pages/DriversPage"))
-const DriverMEGPage = lazy(() => import("./pages/DriverMEGPage"))
-const FleetAttachmentPage = lazy(() => import("./pages/FleetAttachmentPage"))
 const EnterpriseDMPPage = lazy(() => import("./pages/EnterpriseDMPPage"))
 const EVFleetSaaSPage = lazy(() => import("./pages/EVFleetSaaSPage"))
 
@@ -401,11 +399,11 @@ export default function App() {
             <Route path="/services/assisted-truck-booking" element={<AssistedTruckBookingPage />} />
             <Route path="/services/assisted-truck-booking/:city" element={<AssistedTruckBookingPage />} />
 
-            {/* STRATEGIC BLUEPRINT INITIATIVES & HIGH-VALUE OFFERINGS */}
-            <Route path="/minimum-earnings-guarantee" element={<DriverMEGPage />} />
-            <Route path="/driver-guarantee" element={<Navigate to="/minimum-earnings-guarantee" replace />} />
-            <Route path="/fleet-attachment" element={<FleetAttachmentPage />} />
-            <Route path="/fleet-attachment-bonus" element={<Navigate to="/fleet-attachment" replace />} />
+            {/* STRATEGIC BLUEPRINT INITIATIVES & ASSET-LIGHT OFFERINGS */}
+            <Route path="/minimum-earnings-guarantee" element={<Navigate to="/driver-partner" replace />} />
+            <Route path="/driver-guarantee" element={<Navigate to="/driver-partner" replace />} />
+            <Route path="/fleet-attachment" element={<Navigate to="/fleet-partner-registration" replace />} />
+            <Route path="/fleet-attachment-bonus" element={<Navigate to="/fleet-partner-registration" replace />} />
             <Route path="/enterprise-dispatch" element={<EnterpriseDMPPage />} />
             <Route path="/ev-fleet-solutions" element={<EVFleetSaaSPage />} />
 

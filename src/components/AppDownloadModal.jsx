@@ -5,13 +5,11 @@ import {
   Truck, 
   Users, 
   Smartphone, 
-  ChevronRight, 
   ExternalLink,
   QrCode
 } from "lucide-react"
 import QRCode from "qrcode"
 import { lockScroll, unlockScroll } from "../utils/scrollLock"
-import { APP_URLS } from "../constants/appUrls"
 
 export default function AppDownloadModal({ isOpen, onClose, initialTrack = "customer" }) {
   const [activeTab, setActiveTab] = useState(initialTrack) // "customer" | "partner"
@@ -131,7 +129,7 @@ export default function AppDownloadModal({ isOpen, onClose, initialTrack = "cust
           <p className="mt-1.5 text-xs sm:text-sm text-slate-800 font-extrabold max-w-sm leading-relaxed">
             {isCustomer 
               ? "Book any truck instantly, get live GPS tracking, and transparent upfront fares."
-              : "Attach your truck, onboard in minutes, and get guaranteed daily regular loads."}
+              : "Attach your truck, onboard in minutes, and connect directly with shippers at 0% commission."}
           </p>
 
           {/* Segmented Switcher (Customer vs Partner) with 2x Bold Icons */}
@@ -227,18 +225,8 @@ export default function AppDownloadModal({ isOpen, onClose, initialTrack = "cust
             </a>
           </div>
 
-          {/* Footer Escape Hatch & Cross-Promotion */}
-          <div className="mt-3.5 pt-3 border-t border-slate-100 w-full flex items-center justify-between text-xs sm:text-sm">
-            <a 
-              href={APP_URLS.WORKFORCE} 
-              target="_blank" 
-              rel="noreferrer" 
-              className="text-slate-900 hover:text-emerald-700 font-black flex items-center gap-1 transition-colors"
-            >
-              <span>Metro Mitra</span>
-              <ChevronRight size={18} strokeWidth={2.5} />
-            </a>
-
+          {/* Footer Escape Hatch */}
+          <div className="mt-3.5 pt-3 border-t border-slate-100 w-full flex items-center justify-center text-xs sm:text-sm">
             <button
               type="button"
               onClick={onClose}

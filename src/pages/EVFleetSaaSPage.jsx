@@ -50,7 +50,7 @@ export default function EVFleetSaaSPage() {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="https://wa.me/916291957542?text=Namaskar!%20I%20want%20to%20learn%20more%20about%20GoMyTruck%20EV%20Fleet%20SaaS%20and%20Tata%20Ace%20EV%20deployment"
+                href="https://wa.me/919331488999?text=Namaskar!%20I%20want%20to%20learn%20more%20about%20GoMyTruck%20EV%20Fleet%20SaaS%20and%20Tata%20Ace%20EV%20deployment"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm tracking-wide shadow-md transition-all flex items-center gap-2"

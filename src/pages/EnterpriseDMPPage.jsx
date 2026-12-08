@@ -46,7 +46,7 @@ export default function EnterpriseDMPPage() {
       }),
     }).catch(() => {})
 
-    window.open(`https://wa.me/916291957542?text=${encodeURIComponent(msg)}`, "_blank")
+    window.open(`https://wa.me/919331488999?text=${encodeURIComponent(msg)}`, "_blank")
     setSubmitted(true)
   }
 

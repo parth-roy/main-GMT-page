@@ -12,7 +12,7 @@ export default function TermsPage() {
       <div className="bg-slate-50 min-h-screen py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white shadow-sm rounded-2xl p-8 md:p-12 mt-12">
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Terms & Conditions</h1>
-          <p className="text-sm text-slate-500 mb-8">Last updated: June 2026</p>
+          <p className="text-sm text-slate-500 mb-8">Last updated: December 2026</p>
 
           <div className="prose prose-blue max-w-none text-slate-700">
             <p>
@@ -31,9 +31,9 @@ export default function TermsPage() {
               You must provide accurate and complete information when creating an account. You are responsible for safeguarding your login credentials (OTP/Password) and are liable for all activities under your account.
             </p>
 
-            <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">3. Bookings and Payments</h2>
+            <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">3. Pricing, Direct Connect Passes &amp; Payments</h2>
             <p>
-              Fare estimates provided on the platform are based on distance, vehicle type, and current market dynamics. Final fares may vary based on actual route taken, waiting time, and tolls. Payments must be settled as agreed (cash or digital wallet) upon completion of the service.
+              GoMyTruck Direct Driver Connect requires a transparent flat <strong>₹99 (Inclusive of 18% GST)</strong> access fee with zero drip pricing and 0% trip commission deducted by GoMyTruck; shippers pay freight directly to vehicle owners. For optional managed bookings, route-based estimates reflect vehicle class, distance, tolls, and wait time. See our Refund Policy for eligible ₹99 pass replacements or refunds.
             </p>
 
             <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">4. Goods Restrictions</h2>
@@ -54,10 +54,10 @@ export default function TermsPage() {
             <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">Contact Us</h2>
             <p>
               If you have any questions regarding these terms, please contact us at:<br/>
-              <strong>Parther Technologies Pvt. Ltd.</strong><br/>
-              <strong>West Bengal Office (Registered HQ):</strong> Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120<br/>
+              <strong>Parther Technologies Pvt. Ltd. (CIN: U62099WR2026PTC293183)</strong><br/>
+              <strong>West Bengal Office (Registered HQ):</strong> 1/2 Bhattacharjee Para, Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India<br/>
               <strong>Karnataka Office (Bengaluru):</strong> No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka - 560102<br/>
-              Support Email: support@gomytruck.com
+              Support: support@gomytruck.com · +91 93314 88999 · Privacy: privacy@gomytruck.com
             </p>
           </div>
         </div>

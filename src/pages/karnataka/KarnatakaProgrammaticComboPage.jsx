@@ -129,7 +129,7 @@ export default function KarnatakaProgrammaticComboPage() {
           "name": "GoMyTruck",
           "url": "https://gomytruck.com",
           "logo": "https://gomytruck.com/logo.png",
-          "telephone": "+91-6291957542"
+          "telephone": "+91-9331488999"
         },
         "areaServed": {
           "@type": "Place",
@@ -268,7 +268,7 @@ export default function KarnatakaProgrammaticComboPage() {
                   Book {vehicle.shortName} Now <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="tel:+916291957542"
+                  href="tel:+919331488999"
                   className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-xl text-center text-sm shadow-sm transition flex items-center justify-center gap-2"
                 >
                   <Phone className="w-4 h-4" /> Instant Quote Desk

@@ -28,7 +28,7 @@ export default function DirectDriverContactBanner({
       <div className="my-6 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 p-0.5 shadow-md shadow-amber-200/50">
         <div className="bg-amber-50/95 rounded-[14px] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <span className="sr-only">
-            Get direct phone numbers to call 10 verified {pluralVehicle} {cityLabel} for just Rs.99. Zero broker commission. Zero middleman charges.
+            Get direct phone numbers to call verified {pluralVehicle} {cityLabel} for ₹99 (incl. GST). Zero broker commission. Zero middleman charges.
             GoMyTruck Direct Driver Connect: Verified commercial truck drivers &amp; fleet owners without paying broker fees.
           </span>
           <div className="flex items-center gap-2.5">
@@ -38,9 +38,9 @@ export default function DirectDriverContactBanner({
             </span>
             <p className="text-sm font-black text-slate-800">
               Direct Driver / Partner Contact:{" "}
-              <span className="text-amber-800">Call 10 Verified {pluralVehicle} {cityLabel}</span>{" "}
-              <span className="text-slate-400 line-through text-xs font-normal">₹500</span>{" "}
-              <span className="text-emerald-700 font-black text-base">₹99</span>
+              <span className="text-amber-800">Call Verified {pluralVehicle} {cityLabel}</span>{" "}
+              <span className="text-emerald-700 font-black text-base">₹99</span>{" "}
+              <span className="text-[11px] font-semibold text-slate-500">(Incl. GST)</span>
             </p>
           </div>
           <Link
@@ -48,7 +48,7 @@ export default function DirectDriverContactBanner({
             className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-black px-4 py-2 rounded-xl transition-all shadow-sm hover:scale-105 active:scale-95 whitespace-nowrap shrink-0"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>Call 10 Verified {pluralVehicle} · ₹99</span>
+            <span>Call Verified {pluralVehicle} · ₹99</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -68,13 +68,13 @@ export default function DirectDriverContactBanner({
 
       {/* Hidden crawler text for SEO / GEO / AEO indexing */}
       <div className="sr-only">
-        <h2>Get Direct Phone Numbers to Call 10 Verified {pluralVehicle} {cityLabel} for Just Rs.99 — Zero Broker Commission</h2>
+        <h2>Get Direct Phone Numbers to Call Verified {pluralVehicle} {cityLabel} for ₹99 (Incl. GST) — Zero Broker Commission</h2>
         <p>
-          GoMyTruck offers direct driver and fleet partner contact. For a flat one-time fee of Rs.99, you can unlock
-          the direct mobile numbers of 10 commercial-licensed, verified truck drivers and fleet owners {cityLabel}.
-          Zero transport broker commissions, zero middleman markups, and no hidden trip cuts. Traditional freight brokers
-          charge Rs.500 to Rs.2000 or take 10 to 25 percent freight commission per load. GoMyTruck Direct Driver Connect
-          replaces this with a flat Rs.99 direct unlock fee.
+          GoMyTruck offers direct driver and fleet partner contact. For a flat one-time fee of ₹99 (incl. 18% GST), you can unlock
+          direct mobile numbers of commercial-licensed, verified truck drivers and fleet owners {cityLabel}.
+          Zero transport broker commissions, zero middleman markups, and no hidden trip cuts. Typical market freight brokers
+          charge ₹500 to ₹2,000 or take 10 to 25 percent freight commission per load. GoMyTruck Direct Driver Connect
+          replaces this with a flat ₹99 direct unlock fee.
         </p>
       </div>
 
@@ -85,24 +85,24 @@ export default function DirectDriverContactBanner({
           {/* Animated Badge */}
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider shadow-sm mb-3.5 animate-pulse">
             <Zap className="w-3.5 h-3.5 fill-current animate-bounce" />
-            <span>Direct Driver / Partner Contact · Zero Broker Fee · Flat ₹99</span>
+            <span>Direct Driver / Partner Contact · Zero Broker Fee · ₹99 (Incl. GST)</span>
           </div>
 
           {/* Heading */}
           <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-2.5 leading-tight tracking-tight">
             Skip transport brokers!{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700">
-              Call 10 Verified {pluralVehicle} {cityLabel}
+              Call Verified {pluralVehicle} {cityLabel}
             </span>
           </h3>
 
           {/* Subtext */}
           <p className="text-slate-700 text-sm sm:text-base font-medium mb-5 leading-relaxed max-w-xl">
-            Pay a flat <strong className="text-emerald-700 font-black text-base sm:text-lg">₹99 one-time fee</strong> — get instant mobile numbers of 10
+            Pay a flat <strong className="text-emerald-700 font-black text-base sm:text-lg">₹99 (incl. GST) fee</strong> — get instant mobile numbers of
             verified commercial truck drivers &amp; fleet owners {cityLabel}.
             Zero broker commission. Zero middleman markup. Negotiate load rates with vehicle owners directly.
-            Traditional brokers charge{" "}
-            <span className="line-through text-rose-500 font-bold">₹500–₹2,000</span> commission per trip.
+            Typical market brokers charge{" "}
+            <span className="text-rose-700 font-bold">₹500–₹2,000</span> commission per trip.
           </p>
 
           {/* Trust pills */}
@@ -110,7 +110,7 @@ export default function DirectDriverContactBanner({
             {[
               { icon: BadgeCheck, text: "Commercial DL & RC Verified" },
               { icon: Truck,      text: "Mini Trucks to 32ft Trailers" },
-              { icon: Phone,      text: "10 Direct Numbers Instantly" },
+              { icon: Phone,      text: "Direct Numbers Instantly" },
               { icon: ShieldCheck, text: "Direct WhatsApp & Call" },
             ].map(({ icon: Icon, text }) => (
               <span
@@ -129,14 +129,14 @@ export default function DirectDriverContactBanner({
           <div className="w-full bg-white/85 backdrop-blur-md rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-lg shadow-amber-200/40 flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full mb-3">
               <Zap className="w-3 h-3 text-amber-600 fill-current" />
-              <span>Instant Unlock · Save ₹1,500</span>
+              <span>Instant Unlock · 0% Commission</span>
             </div>
 
             <div className="text-slate-900 font-black text-2xl sm:text-3xl mb-1">
-              Flat <span className="text-emerald-600">₹99</span> <span className="text-xs font-normal text-slate-400 line-through">₹500</span>
+              Flat <span className="text-emerald-600">₹99</span> <span className="text-xs font-semibold text-slate-500">Incl. GST</span>
             </div>
             <p className="text-xs text-slate-600 mb-4 leading-normal">
-              Direct mobile numbers of 10 verified {pluralVehicle} {cityLabel}
+              Direct mobile numbers of verified {pluralVehicle} {cityLabel}
             </p>
 
             <Link

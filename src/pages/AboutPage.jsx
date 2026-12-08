@@ -97,7 +97,7 @@ export default function AboutPage() {
                   West Bengal Office (Registered HQ)
                 </span>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
+                  1/2 Bhattacharjee Para, Chiriyamore, Barrackpore, North 24 Parganas, West Bengal - 700120, India
                 </p>
               </div>
               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">

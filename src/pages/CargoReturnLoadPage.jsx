@@ -62,7 +62,7 @@ export default function CargoReturnLoadPage({ mode = "return-load" }) {
       },
       {
         question: `How can drivers find return loads from ${originName} to ${destName}?`,
-        answer: `Commercial truck owners can list their return availability on GoMyTruck for a flat ₹99 90-day subscription. Shippers search for backhaul trucks and contact you directly with zero broker deductions.`
+        answer: `Commercial truck owners can register their availability on GoMyTruck for free with zero security deposits. Shippers search for backhaul trucks and contact you directly with 0% trip commission.`
       }
     ];
 
@@ -92,6 +92,7 @@ export default function CargoReturnLoadPage({ mode = "return-load" }) {
           title={`Return Loads ${originName} to ${destName} | Save 30% on Backhaul Freight | GoMyTruck`}
           description={`Find return loads and empty backhaul trucks from ${originName} to ${destName}. Save up to 30% on freight costs. Direct driver contact with zero broker margin.`}
           canonical={canonicalPath}
+          noIndex={!(["West Bengal", "Karnataka"].includes(corridor.originState) || ["West Bengal", "Karnataka"].includes(corridor.destState))}
           keywords={`return loads ${originName} to ${destName}, backhaul trucks ${originName} ${destName}, cheap truck transport ${originName} to ${destName}, empty return truck hire`}
           jsonLd={jsonLd}
         />
@@ -194,13 +195,13 @@ export default function CargoReturnLoadPage({ mode = "return-load" }) {
               Driving an Empty Truck from {originName} to {destName}?
             </h2>
             <p className="text-slate-600 text-sm max-w-xl mx-auto mb-6">
-              Don't burn diesel driving empty. Attach your truck with GoMyTruck for a flat ₹99 90-day pass and receive return load notifications.
+              Don't burn diesel driving empty. Register your truck with GoMyTruck for free (zero security deposit) and receive direct shipper calls with 0% trip commission.
             </p>
             <Link
               to="/fleet-partner-registration"
               className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition-all"
             >
-              List Your Empty Truck · ₹99 <ArrowRight size={16} />
+              List Your Empty Truck · Free <ArrowRight size={16} />
             </Link>
           </div>
         </section>
@@ -233,7 +234,7 @@ export default function CargoReturnLoadPage({ mode = "return-load" }) {
     },
     {
       question: `Can I get direct phone numbers of ${cargo.shortName} transporters in ${cityName}?`,
-      answer: `Yes. GoMyTruck Direct Driver Connect provides the direct contact numbers of 10 verified commercial transporters specializing in ${cargo.shortName} in ${cityName} for a flat one-time fee of ₹99.`
+      answer: `Yes. GoMyTruck Direct Driver Connect provides direct contact numbers of verified commercial transporters specializing in ${cargo.shortName} in ${cityName} for a flat ₹99 (incl. GST) fee.`
     }
   ];
 
@@ -243,6 +244,7 @@ export default function CargoReturnLoadPage({ mode = "return-load" }) {
         title={`${cargo.name} in ${cityName} | Commercial Goods Transport | GoMyTruck`}
         description={`Specialized ${cargo.name} in ${cityName}, ${state}. Verified commercial fleet, HSN code ${cargo.hsnCode} compliance, and transparent per-km rates with zero broker margin.`}
         canonical={canonicalPath}
+        noIndex={!["West Bengal", "Karnataka"].includes(state)}
         keywords={`${cargo.shortName} ${cityName}, ${cargo.slug} transport ${cityName}, commercial freight ${cityName}, mandi goods transport`}
       />
 

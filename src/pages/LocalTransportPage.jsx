@@ -105,13 +105,13 @@ export default function LocalTransportPage() {
     provider: {
       '@type': 'Organization',
       name: 'GoMyTruck – GoMyTruck',
-      telephone: '+916291957542',
-      email: 'admin@gomytruck.com',
+      telephone: '+919331488999',
+      email: 'support@gomytruck.com',
       address: [
         {
           '@type': 'PostalAddress',
           name: 'West Bengal Office (Registered HQ)',
-          streetAddress: 'Chiriyamore, Barrackpore',
+          streetAddress: '1/2 Bhattacharjee Para, Chiriyamore, Barrackpore',
           addressLocality: 'North 24 Parganas',
           addressRegion: 'West Bengal',
           postalCode: '700120',

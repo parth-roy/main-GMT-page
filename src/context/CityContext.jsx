@@ -19,6 +19,16 @@ const CITY_SLUG_MAP = new Map(
   SEO_CITIES.map((c) => [c.slug.toLowerCase(), c])
 );
 
+function isSearchCrawler() {
+  if (typeof navigator === "undefined") return false;
+  return (
+    Boolean(navigator.webdriver) ||
+    /bot|googlebot|adsbot|bingbot|crawler|spider|slurp|duckduckbot|baiduspider|yandex|headlesschrome/i.test(
+      navigator.userAgent || ""
+    )
+  );
+}
+
 /**
  * Extract active city from current URL pathname
  */
@@ -248,6 +258,11 @@ export function CityProvider({ children }) {
         }
       }
 
+      if (!forceFresh && isSearchCrawler()) {
+        setHasDetected(true);
+        return currentCityRef.current || DEFAULT_CITY;
+      }
+
       setIsDetecting(true);
 
       // Strategy 1: Prompt for browser location permission (HTML5 Geolocation)
@@ -281,6 +296,9 @@ export function CityProvider({ children }) {
                 if (osmRes.ok) {
                   const osmData = await osmRes.json();
                   const address = osmData?.address || {};
+                  if (address.country_code && address.country_code.toLowerCase() !== "in") {
+                    return resolve(null);
+                  }
                   const detectedName = address.city || address.town || address.state_district || address.county;
                   if (detectedName) {
                     const matched = resolveCityConfig(detectedName, address.state);
@@ -301,6 +319,7 @@ export function CityProvider({ children }) {
       };
 
       // Strategy 2: Seamless fallback to high-speed IP lookup (ipwho.is + ipapi.co)
+      // Strictly checks country_code === 'IN' so overseas bots/VPNs (e.g. Googlebot US) never overwrite city.
       const detectViaIp = async () => {
         try {
           const controller = new AbortController();
@@ -309,7 +328,7 @@ export function CityProvider({ children }) {
           clearTimeout(timer);
           if (res.ok) {
             const data = await res.json();
-            if (data && data.success && data.city) {
+            if (data && data.success && data.country_code === "IN" && data.city) {
               const matched = resolveCityConfig(data.city, data.region);
               if (matched) return matched;
             }
@@ -323,7 +342,7 @@ export function CityProvider({ children }) {
           clearTimeout(timer);
           if (res.ok) {
             const data = await res.json();
-            if (data?.city) {
+            if (data?.country_code === "IN" && data?.city) {
               const matched = resolveCityConfig(data.city, data.region);
               if (matched) return matched;
             }

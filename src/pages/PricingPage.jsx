@@ -21,8 +21,8 @@ const jsonLd = [
       '@type': 'Organization',
       name: 'GoMyTruck',
       url: 'https://gomytruck.com',
-      telephone: '+916291957542',
-      email: 'admin@gomytruck.com',
+      telephone: '+919331488999',
+      email: 'support@gomytruck.com',
       address: OFFICE_POSTAL_ADDRESS_SCHEMAS,
     },
     areaServed: {

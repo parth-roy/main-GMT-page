@@ -83,7 +83,7 @@ export default function KarnatakaCorridorPage() {
           "name": "GoMyTruck",
           "url": "https://gomytruck.com",
           "logo": "https://gomytruck.com/logo.png",
-          "telephone": "+91-6291957542"
+          "telephone": "+91-9331488999"
         },
         "serviceArea": {
           "@type": "State",
@@ -272,7 +272,7 @@ export default function KarnatakaCorridorPage() {
                     Book This Truck Online <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
-                    href="tel:+916291957542"
+                    href="tel:+919331488999"
                     className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-xl text-center text-sm shadow-sm transition flex items-center justify-center gap-2"
                   >
                     <Phone className="w-4 h-4" /> Call Freight Desk
@@ -379,10 +379,10 @@ export default function KarnatakaCorridorPage() {
               </div>
 
               <a
-                href="tel:+916291957542"
+                href="tel:+919331488999"
                 className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-3 px-4 rounded-xl text-center text-sm shadow transition flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4" /> +91-6291957542
+                <Phone className="w-4 h-4" /> +91-9331488999
               </a>
             </div>
 

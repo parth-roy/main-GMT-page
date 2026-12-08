@@ -110,7 +110,7 @@ export default function DynamicSeoPage({ serviceType }) {
       "@type": "TransportationService",
       "name": `GoMyTruck ${cityName}`,
       "image": "https://gomytruck.com/logo.png",
-      "telephone": "+91-6291957542",
+      "telephone": "+91-9331488999",
       "areaServed": {
         "@type": "City",
         "name": cityName
@@ -126,6 +126,8 @@ export default function DynamicSeoPage({ serviceType }) {
   const keywordsArr = Array.isArray(seoData?.keywords) ? seoData.keywords : [];
   const metaKeywords = keywordsArr.join(", ");
 
+  const isActiveSupplyCity = ["West Bengal", "Karnataka"].includes(state);
+
   return (
     <CityTransportPage
       city={cityName}
@@ -138,6 +140,7 @@ export default function DynamicSeoPage({ serviceType }) {
       headline={header}
       subheadline={bannerText}
       keywords={metaKeywords}
+      noIndex={!isActiveSupplyCity}
       jsonLd={jsonLd}
     >
       <div className="py-12 bg-gray-50">

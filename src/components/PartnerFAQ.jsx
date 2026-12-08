@@ -11,7 +11,7 @@ export default function PartnerFAQ({ isFleetOwner = false }) {
   const faqs = [
     {
       q: "Is there any registration fee?",
-      a: "Driver registration on GoMyTruck is 100% free with zero security deposits. A nominal one-time ₹99 verification fee applies to activate your 90-Day Verified Premium Driver Membership, unlocking priority location loads and zero broker deductions."
+      a: "Driver onboarding and vehicle attachment on GoMyTruck are free with zero security deposits and 0% trip commission deducted on direct customer bookings. Optional managed enterprise or fleet dispatch terms are disclosed transparently before acceptance."
     },
     {
       q: "What documents do I need to register?",

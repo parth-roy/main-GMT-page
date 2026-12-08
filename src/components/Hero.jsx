@@ -1239,7 +1239,7 @@ export default function Hero({
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover/unlock:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none" />
                 <Zap className="w-4 h-4 shrink-0 animate-pulse text-amber-100" />
                 <span className="relative z-10 leading-tight">
-                  Direct Driver / Partner Contact · <span className="line-through opacity-70">₹500</span> ₹99
+                  Direct Driver / Partner Contact · ₹99 (Incl. GST)
                 </span>
               </Link>
             </div>
@@ -1372,7 +1372,7 @@ export default function Hero({
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover/unlock:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none" />
                     <Zap className="w-3.5 h-3.5 shrink-0 animate-pulse text-amber-100" />
                     <span className="relative z-10 leading-tight">
-                      Direct Driver / Partner Contact · <span className="line-through opacity-70">₹500</span> ₹99
+                      Direct Driver / Partner Contact · ₹99 (Incl. GST)
                     </span>
                   </Link>
 
@@ -1381,7 +1381,7 @@ export default function Hero({
                     <div className="bg-slate-900 text-white text-xs rounded-xl px-4 py-3 shadow-2xl border border-slate-700 space-y-1.5 text-left">
                       <p className="font-bold text-amber-400 text-center text-sm mb-1.5">Direct Driver / Partner Contact</p>
                       <p className="flex items-center gap-2"><span>🚫</span><span><strong>Zero transport broker charges</strong></span></p>
-                      <p className="flex items-center gap-2"><span>📞</span><span>Get <strong>10 direct driver numbers</strong> instantly</span></p>
+                      <p className="flex items-center gap-2"><span>📞</span><span>Get <strong>direct driver numbers</strong> instantly</span></p>
                       <p className="flex items-center gap-2"><span>✅</span><span><strong>Commercial DL &amp; RC verified</strong></span></p>
                       <p className="flex items-center gap-2"><span>💰</span><span>Save <strong>₹500–₹2000</strong> broker cut</span></p>
                       <p className="flex items-center gap-2"><span>📍</span><span>Available in <strong>{currentCity.name}</strong></span></p>

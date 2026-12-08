@@ -13,19 +13,19 @@ import { lockScroll, unlockScroll } from "../utils/scrollLock"
 
 const transportersMenu = [
   {
-    heading: "Driver Earnings Guarantee",
+    heading: "Owner-Driver Onboarding",
     items: [
-      { label: "₹25,000 MEG Guarantee", to: "/minimum-earnings-guarantee", desc: "Code on Social Security 2020" },
       { label: "Driver Partner Onboarding", to: "/driver-partner", desc: "Keep 100% fare • Flat ₹99" },
-      { label: "48h Load Safe Harbor", to: "/minimum-earnings-guarantee", desc: "5 free trips if unmatched" },
+      { label: "Online Driver Registration", to: "/driver-onboarding", desc: "Verify DL & RC in minutes" },
+      { label: "Subscription Plans", to: "/plans", desc: "Zero commission passes" },
     ],
   },
   {
-    heading: "Fleet Attachment Bonus",
+    heading: "Fleet & Enterprise Tools",
     items: [
-      { label: "₹5,000 FASTag Credit", to: "/fleet-attachment", desc: "Per 5 trucks attached" },
       { label: "Attach Commercial Fleet", to: "/fleet-partner-registration", desc: "14ft, 19ft, 22ft & 32ft" },
-      { label: "30-Day Warehouse Contracts", to: "/fleet-attachment", desc: "60+ guaranteed trips/mo" },
+      { label: "Enterprise Dispatch (DMP)", to: "/enterprise-dispatch", desc: "B2B dispatch SaaS & TReDS" },
+      { label: "EV Fleet Solutions", to: "/ev-fleet-solutions", desc: "Tata Ace EV TCO tools" },
     ],
   },
   {
@@ -34,13 +34,12 @@ const transportersMenu = [
       { 
         label: "Download Driver Partner App", 
         to: APP_URLS.PARTNER, 
-        desc: "0% commission loads • Daily payouts", 
+        desc: "0% commission direct loads", 
         isExternal: true, 
         highlight: true 
       },
       { label: "GoMyTruck Verified", to: "/gomytruck-verified", desc: "Sub-10 min VAHAN badge" },
       { label: "Return Load Finder", to: "/driver-partner", desc: "Zero empty return running" },
-      { label: "Subscription Plans", to: "/plans", desc: "Zero commission passes" },
     ],
   },
 ]
@@ -485,7 +484,7 @@ export default function Navbar({ onOpenEstimate, onScrollToSection }) {
         <div className="max-w-lg mx-auto px-4 pt-3 pb-36 space-y-1">
           {/* Book a Truck section */}
           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 pt-2 pb-1">
-            Book a Truck ({currentCity?.name || "Kolkata"})
+            Book a Truck
           </p>
           {/*
           <Link
@@ -508,7 +507,7 @@ export default function Navbar({ onOpenEstimate, onScrollToSection }) {
             onClick={() => setIsOpen(false)}
             className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg"
           >
-            Mini Truck Booking ({currentCity?.name || "Local"})
+            Mini Truck Booking
           </Link>
           <Link
             to={currentCity?.slug === "kolkata" ? "/kolkata/14-feet-truck-rental" : `/${currentCity?.slug || "kolkata"}/14-feet-truck-rental`}
@@ -522,14 +521,14 @@ export default function Navbar({ onOpenEstimate, onScrollToSection }) {
             onClick={() => setIsOpen(false)}
             className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg"
           >
-            Intercity Transport from {currentCity?.name || "City"}
+            Intercity Transport
           </Link>
           <Link
             to={currentCity?.slug === "kolkata" ? "/kolkata" : `/${currentCity?.slug || "kolkata"}`}
             onClick={() => setIsOpen(false)}
             className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg"
           >
-            {currentCity?.name || "All"} Hub & Network
+            City Hubs &amp; Network
           </Link>
 
           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 pt-3 pb-1">Driver & Fleet Programs</p>
@@ -546,10 +545,9 @@ export default function Navbar({ onOpenEstimate, onScrollToSection }) {
             </span>
             <span className="text-[10px] bg-blue-600 text-white font-bold px-2 py-0.5 rounded-full uppercase">Android</span>
           </a>
-          <Link to="/minimum-earnings-guarantee" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-black text-emerald-800 bg-emerald-50 rounded-lg border border-emerald-200/60">₹25,000 MEG Driver Guarantee</Link>
-          <Link to="/fleet-attachment" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg">Fleet Attachment (₹5,000 FASTag Bonus)</Link>
           <Link to="/fleet-partner-registration" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg">Fleet Partner Registration</Link>
           <Link to="/driver-partner" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg">Driver Partner</Link>
+          <Link to="/driver-onboarding" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg">Driver Onboarding</Link>
           <Link to="/plans" onClick={() => setIsOpen(false)} className="block w-full text-left px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-600 rounded-lg">Partner Plans</Link>
 
           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4 pt-3 pb-1">Company</p>

@@ -194,14 +194,14 @@ export default function FlatFeeVsCommissionCalc({ className = "" }) {
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
             <Link
-              to="/minimum-earnings-guarantee"
+              to="/driver-partner"
               className="w-full sm:flex-1 py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-black text-center text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group"
             >
-              <span>Apply for ₹25,000 MEG</span>
+              <span>Onboard as Driver Partner</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
-              href="https://wa.me/916291957542?text=Namaskar!%20I%20want%20to%20attach%20my%20truck%20under%20the%20flat%20fee%20model"
+              href="https://wa.me/919331488999?text=Namaskar!%20I%20want%20to%20attach%20my%20truck%20under%20the%20flat%20fee%20model"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center text-sm transition-all"

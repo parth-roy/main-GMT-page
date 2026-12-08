@@ -300,12 +300,15 @@ export default function AssistedTruckBookingPage() {
     }
   ];
 
+  const isActiveSupplyCity = isNational || ["West Bengal", "Karnataka"].includes(stateName);
+
   return (
     <>
       <SEOHead
         title={`Assisted Truck Booking in ${cityName} | Post Your Budget - GoMyTruck`}
         description={`Need a commercial truck in ${cityName} on your preferred budget? Post your cargo load. Our verified transport network matches verified trucks at your target rate with 25% advance lock.`}
         canonical={canonicalPath}
+        noIndex={!isActiveSupplyCity}
         keywords={`assisted truck booking ${cityName}, budget truck hire ${cityName}, post cargo load ${cityName}, custom freight rate ${cityName}, hire truck at my budget ${cityName}, transport broker ${cityName}, assisted lorry booking ${cityName}, GoMyTruck assisted booking`}
         jsonLd={jsonLd}
       />
@@ -366,9 +369,9 @@ export default function AssistedTruckBookingPage() {
                 </div>
 
                 <div className="flex items-center gap-4 text-xs text-slate-500 pt-2">
-                  <a href="tel:6291957542" className="flex items-center gap-1.5 hover:text-slate-800 transition-colors">
+                  <a href="tel:+919331488999" className="flex items-center gap-1.5 hover:text-slate-800 transition-colors">
                     <PhoneCall size={14} className="text-green-600" />
-                    <span>Freight Desk: 6291957542</span>
+                    <span>Freight Desk: +91 93314 88999</span>
                   </a>
                   <span className="text-slate-300">•</span>
                   <span>Avg. response: 20 mins</span>
@@ -710,11 +713,11 @@ export default function AssistedTruckBookingPage() {
             </p>
             <div className="pt-2">
               <a
-                href="tel:6291957542"
+                href="tel:+919331488999"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-bold bg-white text-green-700 hover:bg-green-50 shadow-xl transition-all"
               >
                 <PhoneCall size={18} />
-                <span>Call Freight Desk: 6291957542</span>
+                <span>Call Freight Desk: +91 93314 88999</span>
               </a>
             </div>
           </div>

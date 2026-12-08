@@ -100,7 +100,7 @@ export default function CityVehiclePage() {
       "@type": "TransportationService",
       "name": `${vehicle.name} Rental & Transport in ${cityName}`,
       "image": `https://gomytruck.com${vehicle.image}`,
-      "telephone": "+91-6291957542",
+      "telephone": "+91-9331488999",
       "areaServed": {
         "@type": "City",
         "name": cityName,
@@ -141,12 +141,15 @@ export default function CityVehiclePage() {
     }
   ];
 
+  const isActiveSupplyCity = ["West Bengal", "Karnataka"].includes(state);
+
   return (
     <div className="bg-white min-h-screen font-sans">
       <SEOHead
         title={`${vehicle.name} Booking in ${cityName} | Rent & Transport | GoMyTruck`}
         description={`Rent ${vehicle.name} in ${cityName}, ${state}. ${vehicle.capacityKg} kg payload, ${vehicle.lengthFt}ft cargo deck. Transparent per-km rates, verified drivers, and zero broker markups.`}
         canonical={canonicalPath}
+        noIndex={!isActiveSupplyCity}
         keywords={`${vehicle.shortName} in ${cityName}, hire ${vehicle.slug} ${cityName}, ${vehicle.name} transport ${cityName}, ${cityName} truck booking`}
         jsonLd={jsonLd}
       />

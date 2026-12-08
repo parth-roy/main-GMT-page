@@ -34,6 +34,7 @@ export default function CityTransportPage({
   faqs,
   customFaqs,
   serviceType = "hub",
+  noIndex = false,
 }) {
   const [openFaqIndex, setOpenFaqIndex] = useState(null)
   const { currentCity, setCity } = useCity()
@@ -57,10 +58,10 @@ export default function CityTransportPage({
 
   const activeFaqs = dynamicFaqData.faqs
 
-  // Merge FAQPage schema into JSON-LD if not already present
+  // Merge FAQPage schema into JSON-LD only on indexable hubs (avoid duplicate boilerplate FAQPage on noindex pages)
   const mergedJsonLd = [...jsonLd]
   const hasFaqSchema = mergedJsonLd.some(s => s["@type"] === "FAQPage")
-  if (!hasFaqSchema && dynamicFaqData.jsonLdSchema) {
+  if (!noIndex && !hasFaqSchema && dynamicFaqData.jsonLdSchema) {
     mergedJsonLd.push(dynamicFaqData.jsonLdSchema)
   }
 
@@ -103,6 +104,7 @@ export default function CityTransportPage({
         description={description}
         canonical={canonical || `/transport-services-${slug}`}
         keywords={keywords}
+        noIndex={noIndex}
         jsonLd={mergedJsonLd}
       />
 
@@ -257,12 +259,28 @@ export default function CityTransportPage({
               <div className="space-y-3">
                 {(() => {
                   const cityCorridors = slug ? POPULAR_CORRIDORS.filter(c => c.originSlug === slug || c.destSlug === slug) : [];
-                  const displayCorridors = cityCorridors.length >= 4
-                    ? cityCorridors.slice(0, 5)
-                    : [
-                        ...cityCorridors,
-                        ...POPULAR_CORRIDORS.filter(c => !cityCorridors.some(cc => cc.slug === c.slug))
-                      ].slice(0, 5);
+                  const stateCorridors = state
+                    ? POPULAR_CORRIDORS.filter(c => (c.originState === state || c.destState === state) && !cityCorridors.some(cc => cc.slug === c.slug))
+                    : [];
+                  const displayCorridors = [...cityCorridors, ...stateCorridors].slice(0, 5);
+                  if (displayCorridors.length === 0) {
+                    return (
+                      <Link
+                        to={slug ? `/direct-driver-contact?city=${slug}` : "/direct-driver-contact"}
+                        className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-brand-400 hover:shadow-xs transition-all group"
+                      >
+                        <div>
+                          <div className="font-bold text-slate-800 text-sm group-hover:text-brand-700">
+                            Request Custom Outstation Dispatch from {city}
+                          </div>
+                          <div className="text-[11px] text-slate-500">Connect directly with regional long-haul commercial drivers · ₹99</div>
+                        </div>
+                        <span className="text-xs font-bold text-brand-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                          Find Drivers <ArrowRight size={12} />
+                        </span>
+                      </Link>
+                    );
+                  }
                   return displayCorridors.map((c, i) => (
                     <Link
                       key={c.slug || i}
@@ -311,7 +329,7 @@ export default function CityTransportPage({
                         <div className="font-bold text-slate-800 text-sm group-hover:text-amber-700">
                           {v.shortName} Drivers in {city}
                         </div>
-                        <div className="text-[11px] text-slate-500">10 Verified Contacts · 0% Commission</div>
+                        <div className="text-[11px] text-slate-500">Verified Direct Contacts · 0% Commission</div>
                       </div>
                     </div>
                     <span className="text-xs font-bold text-amber-600 flex items-center gap-1">

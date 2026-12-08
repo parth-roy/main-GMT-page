@@ -277,10 +277,10 @@ export default function KarnatakaFreightRateCalculatorPage() {
                   Confirm & Book This Truck <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
-                  href="tel:+916291957542"
+                  href="tel:+919331488999"
                   className="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-xl text-center text-xs transition flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-3.5 h-3.5" /> Call Dispatch Desk: +91-6291957542
+                  <Phone className="w-3.5 h-3.5" /> Call Dispatch Desk: +91-9331488999
                 </a>
               </div>
             </div>

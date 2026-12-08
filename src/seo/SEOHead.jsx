@@ -30,6 +30,11 @@ const DEFAULT_GLOBAL_SCHEMA = {
       "@id": "https://gomytruck.com/#organization",
       "name": "GoMyTruck",
       "legalName": "Parther Technologies Private Limited",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "CIN",
+        "value": "U62099WR2026PTC293183"
+      },
       "url": "https://gomytruck.com",
       "logo": {
         "@type": "ImageObject",
@@ -39,14 +44,16 @@ const DEFAULT_GLOBAL_SCHEMA = {
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+916291957542",
+        "telephone": "+919331488999",
+        "email": "support@gomytruck.com",
         "contactType": "customer support",
         "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi", "Bengali"]
+        "availableLanguage": ["English", "Hindi", "Bengali", "Kannada"]
       },
       "sameAs": [
         "https://www.linkedin.com/company/gomytruck",
-        "https://twitter.com/gomytruck"
+        "https://twitter.com/gomytruck",
+        "https://play.google.com/store/apps/details?id=com.parther.driver"
       ]
     },
     {
@@ -55,7 +62,7 @@ const DEFAULT_GLOBAL_SCHEMA = {
       "name": "GoMyTruck",
       "image": "https://gomytruck.com/og-image.webp",
       "url": "https://gomytruck.com",
-      "telephone": "+916291957542",
+      "telephone": "+919331488999",
       "parentOrganization": { "@id": "https://gomytruck.com/#organization" },
       "areaServed": [
         "Barrackpore",
@@ -151,7 +158,7 @@ export default function SEOHead({
       <meta name="description" content={metaDescription} />
       {keywords && <meta name="keywords" content={keywords} />}
       {noIndex
-        ? <meta name="robots" content="noindex, nofollow" />
+        ? <meta name="robots" content="noindex, follow" />
         : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       }
       <link rel="canonical" href={fullCanonical} />
