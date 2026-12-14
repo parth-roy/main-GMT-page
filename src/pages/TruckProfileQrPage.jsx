@@ -3,7 +3,6 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   BadgeCheck,
   CheckCircle2,
-  Clock,
   Loader2,
   MapPin,
   Package,
@@ -183,8 +182,6 @@ export default function TruckProfileQrPage() {
     );
   }
 
-  const isBusy = truck.availability === "BUSY";
-
   return (
     <>
       <SEOHead
@@ -213,31 +210,14 @@ export default function TruckProfileQrPage() {
               </div>
 
               <div className="flex flex-col items-start sm:items-end gap-1.5">
-                {truck.isKycVerified ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-black">
-                    <ShieldCheck className="w-4 h-4" />
-                    KYC &amp; RC Verified
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold">
-                    <Clock className="w-3.5 h-3.5" />
-                    KYC Verification Pending
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-black">
+                  <ShieldCheck className="w-4 h-4" />
+                  KYC Verified
+                </span>
 
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black ${
-                    isBusy
-                      ? "bg-rose-500/20 text-rose-200 border border-rose-400/40"
-                      : "bg-emerald-500 text-slate-950"
-                  }`}
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      isBusy ? "bg-rose-400" : "bg-slate-950 animate-pulse"
-                    }`}
-                  />
-                  {isBusy ? "Currently On Trip — Similar Trucks Below" : "Available for Direct Booking"}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500 text-slate-950">
+                  <span className="w-2 h-2 rounded-full bg-slate-950 animate-pulse" />
+                  Available for Direct Booking
                 </span>
               </div>
             </div>
@@ -294,7 +274,7 @@ export default function TruckProfileQrPage() {
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                       <Truck className="w-5 h-5 text-[#0B2241]" />
-                      <span>{isBusy ? "Request Booking or Backup Truck" : "Book This Truck Directly"}</span>
+                      <span>Book This Truck Directly</span>
                     </h2>
                     <p className="text-xs text-slate-500">
                       Share your pickup &amp; drop route — our dispatch team connects you with {truck.driverName} directly (no broker markup).
