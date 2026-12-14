@@ -73,12 +73,15 @@ export default function GlobalFABs() {
   // Hide FABs completely when mobile navigation drawer is active
   if (isNavOpen) return null
 
+  const hideMobileBottomBar =
+    pathname.startsWith("/t/") || pathname.startsWith("/driver-onboarding")
+
   return (
     <>
       {/* ── MOBILE: WHEN A MODAL IS ACTIVE ──
           Compress to a floating circular 3-dot button in white mode on the right side above the bottom bar.
           When tapped, expands VERTICALLY upward to reveal Talk to Drivers and WhatsApp buttons with desktop icons. */}
-      {isModalOpen ? (
+      {hideMobileBottomBar ? null : isModalOpen ? (
         <div ref={menuRef} className="fixed bottom-24 right-4 z-[160] flex flex-col items-center gap-3.5 md:hidden pointer-events-auto">
           {/* Vertical expansion speed-dial (animated upwards) */}
           <div

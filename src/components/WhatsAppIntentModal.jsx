@@ -397,7 +397,7 @@ Sent via GoMyTruck.com`
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6"
+      className="fixed inset-0 z-[170] flex items-center justify-center p-2 sm:p-4 md:p-6"
       role="dialog"
       aria-modal="true"
     >
@@ -409,10 +409,10 @@ Sent via GoMyTruck.com`
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-200 z-10 animate-in fade-in zoom-in-95 duration-200">
 
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 text-white p-5 sm:p-6 relative shrink-0">
+        <div className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 text-white p-4 pr-12 sm:p-6 relative shrink-0">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition-colors cursor-pointer"
@@ -825,7 +825,7 @@ Sent via GoMyTruck.com`
         )}
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-col gap-2 shrink-0">
+        <div className="p-3.5 sm:p-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-slate-50 border-t border-slate-200 flex flex-col gap-2 shrink-0">
           {selectedIntent === 'PARTNER' && partnerPosterData?.poster ? (
             <div className="flex flex-col sm:flex-row gap-2">
               <button

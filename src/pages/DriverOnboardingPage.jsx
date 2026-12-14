@@ -114,6 +114,13 @@ export default function DriverOnboardingPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [successData, setSuccessData] = useState(null);
 
+  // Ensure viewport always resets cleanly to the top below fixed Navbar on success view
+  useEffect(() => {
+    if (status === "success" && typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, [status]);
+
   // Payment Modal State
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentTab, setPaymentTab] = useState("RAZORPAY"); // 'RAZORPAY' | 'QR'
@@ -546,8 +553,8 @@ export default function DriverOnboardingPage() {
   // ── SUCCESS CONFIRMATION SCREEN ──
   if (status === "success") {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
-        <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl p-6 sm:p-9 text-center border-t-8 border-emerald-500 animate-in zoom-in-95 duration-300 relative overflow-hidden">
+      <div className="min-h-screen bg-slate-50 flex items-start justify-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-3.5 sm:px-6">
+        <div className="bg-white max-w-2xl md:max-w-3xl w-full rounded-2xl sm:rounded-3xl shadow-2xl p-5 sm:p-9 text-center border-t-8 border-emerald-500 animate-in zoom-in-95 duration-300 relative overflow-hidden">
           {/* Subtle glowing blob */}
           <div className="absolute top-0 right-0 -mr-12 -mt-12 w-40 h-40 bg-emerald-100 rounded-full blur-2xl pointer-events-none" />
 
@@ -670,9 +677,9 @@ export default function DriverOnboardingPage() {
         canonical="https://gomytruck.com/driver-onboarding"
         keywords="rent out my truck, attach truck to gomytruck, driver partner onboarding, go my truck driver, attach pickup truck, earn with truck, truck driving jobs"
       />
-      <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-        <div className="bg-[#112a46] py-7 px-8 text-white relative">
+      <div className="min-h-screen bg-gray-50 pt-24 sm:pt-28 pb-16 sm:pb-20 px-3.5 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto bg-white rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+        <div className="bg-[#112a46] py-6 sm:py-7 px-5 sm:px-8 text-white relative">
           <h1 className="text-2xl sm:text-3xl font-black">Driver Partner Onboarding</h1>
           <p className="text-slate-300 text-sm mt-1">Join India's verified truck network &amp; start taking commercial loads</p>
         </div>

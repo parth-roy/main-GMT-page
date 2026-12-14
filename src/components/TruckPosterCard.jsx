@@ -94,16 +94,27 @@ const LANGUAGE_GUIDANCE = {
 
 function inferClientLang(city = "", state = "") {
   const s = `${city} ${state}`.toLowerCase();
-  if (/bengaluru|bangalore|mysuru|mysore|hubballi|hubli|mangaluru|mangalore|belagavi|karnataka/.test(s)) return "kn";
-  if (/kolkata|howrah|siliguri|durgapur|asansol|haldia|west bengal|bengal/.test(s)) return "bn";
-  if (/mumbai|pune|nagpur|nashik|thane|aurangabad|kolhapur|maharashtra/.test(s)) return "mr";
+  if (/bengaluru|bangalore|mysuru|mysore|hubballi|hubli|mangaluru|mangalore|belagavi|belgaum|tumakuru|shimoga|karnataka/.test(s)) return "kn";
+  if (/kolkata|howrah|siliguri|durgapur|asansol|haldia|kharagpur|malda|24 parganas|nadia|hooghly|bardhaman|burdwan|bankura|murshidabad|midnapore|medinipur|jalpaiguri|krishnanagar|barrackpore|barasat|dankuni|uluberia|sankrail|west bengal|bengal|\bwb\b/.test(s)) return "bn";
+  if (/mumbai|pune|nagpur|nashik|thane|aurangabad|kolhapur|solapur|bhiwandi|maharashtra/.test(s)) return "mr";
   if (/chennai|coimbatore|madurai|salem|trichy|tiruppur|hosur|tamil/.test(s)) return "ta";
   if (/hyderabad|vijayawada|visakhapatnam|vizag|guntur|tirupati|telangana|andhra/.test(s)) return "te";
   if (/ahmedabad|surat|vadodara|rajkot|vapi|morbi|jamnagar|gujarat/.test(s)) return "gu";
   if (/ludhiana|amritsar|jalandhar|chandigarh|mohali|patiala|punjab/.test(s)) return "pa";
   if (/kochi|ernakulam|trivandrum|kozhikode|thrissur|kerala/.test(s)) return "ml";
-  if (/bhubaneswar|cuttack|rourkela|odisha/.test(s)) return "or";
+  if (/bhubaneswar|cuttack|rourkela|odisha|orissa/.test(s)) return "or";
   return "hi";
+}
+
+function normalizeGuideEntry(entry, fallbackCode = "hi") {
+  const fallback = LANGUAGE_GUIDANCE[fallbackCode] || LANGUAGE_GUIDANCE.hi;
+  if (!entry || typeof entry !== "object") return fallback;
+  const code = entry.code || entry.langCode || fallback.code;
+  const canonicalFallback = LANGUAGE_GUIDANCE[code] || fallback;
+  const headline = entry.headline || entry.title || canonicalFallback.headline;
+  const description = entry.description || entry.body || canonicalFallback.description;
+  const name = entry.name || entry.langName || canonicalFallback.name;
+  return { code, name, headline, description };
 }
 
 export async function triggerAssetDownload(url, filename) {
@@ -135,10 +146,25 @@ export default function TruckPosterCard({
   if (!poster) return null;
 
   const detectedLang = useMemo(() => {
-    const gCode = guidance?.preferredLang || poster.preferredLang;
+    const gCode =
+      guidance?.preferredLang ||
+      guidance?.detectedLangCode ||
+      guidance?.regional?.langCode ||
+      guidance?.regional?.code ||
+      poster.preferredLang;
     if (gCode && LANGUAGE_GUIDANCE[gCode]) return gCode;
     return inferClientLang(city || poster.city, state || poster.state);
-  }, [guidance?.preferredLang, poster.preferredLang, city, poster.city, state, poster.state]);
+  }, [
+    guidance?.preferredLang,
+    guidance?.detectedLangCode,
+    guidance?.regional?.langCode,
+    guidance?.regional?.code,
+    poster.preferredLang,
+    city,
+    poster.city,
+    state,
+    poster.state,
+  ]);
 
   const [selectedLang, setSelectedLang] = useState(
     detectedLang && detectedLang !== "en" ? detectedLang : "hi"
@@ -147,10 +173,10 @@ export default function TruckPosterCard({
   const [downloadingType, setDownloadingType] = useState("");
   const [shareFeedback, setShareFeedback] = useState("");
 
-  const englishGuide = guidance?.en || LANGUAGE_GUIDANCE.en;
+  const englishGuide = normalizeGuideEntry(guidance?.en || guidance?.english, "en");
   const regionalGuide =
     selectedLang === detectedLang && guidance?.regional
-      ? guidance.regional
+      ? normalizeGuideEntry(guidance.regional, selectedLang)
       : LANGUAGE_GUIDANCE[selectedLang] || LANGUAGE_GUIDANCE.hi;
 
   const langChoices = useMemo(() => {
@@ -197,22 +223,22 @@ export default function TruckPosterCard({
   };
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 via-white to-amber-50/40 border border-slate-200 rounded-2xl p-4 sm:p-5 text-left space-y-4 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+    <div className="bg-gradient-to-br from-slate-50 via-white to-amber-50/40 border border-slate-200 rounded-2xl p-3.5 sm:p-5 text-left space-y-4 shadow-sm">
+      <div className="flex flex-wrap items-start sm:items-center justify-between gap-2">
+        <div className="flex items-start sm:items-center gap-2 min-w-0">
           <div className="w-8 h-8 rounded-xl bg-[#0B2241] text-[#FBBF24] flex items-center justify-center shrink-0">
             <QrCode className="w-4 h-4" />
           </div>
-          <div>
-            <h4 className="text-sm font-black text-slate-900">
+          <div className="min-w-0">
+            <h4 className="text-sm font-black text-slate-900 leading-snug">
               Your Direct Truck QR Poster &amp; Print Sticker
             </h4>
-            <p className="text-[11px] font-bold text-slate-500">
-              Truck ID: <span className="text-[#0B2241]">{poster.truckCode}</span> • {stickerInches}
+            <p className="text-[11px] font-bold text-slate-500 break-words">
+              Truck ID: <span className="text-[#0B2241] break-all">{poster.truckCode}</span> • {stickerInches}
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+        <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
           <CheckCircle2 className="w-3 h-3" />
           Ready to Print
         </span>
@@ -220,7 +246,7 @@ export default function TruckPosterCard({
 
       <div className={`grid gap-4 ${compact ? "grid-cols-1 sm:grid-cols-[175px_1fr]" : "grid-cols-1 sm:grid-cols-[210px_1fr]"} items-start`}>
         {/* Poster Thumbnail */}
-        <div className="mx-auto sm:mx-0 w-full max-w-[210px] rounded-xl overflow-hidden border-2 border-[#0B2241]/20 shadow-md bg-white">
+        <div className="mx-auto sm:mx-0 w-full max-w-[190px] sm:max-w-[210px] rounded-xl overflow-hidden border-2 border-[#0B2241]/20 shadow-md bg-white">
           <img
             src={imgSrc}
             alt={`GoMyTruck Partner Poster for ${poster.driverName} (${poster.truckCode})`}
@@ -288,12 +314,12 @@ export default function TruckPosterCard({
               type="button"
               onClick={() => handleDownload("png")}
               disabled={downloadingType === "png"}
-              className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#0B2241] hover:bg-[#13325b] text-white text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-60"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-3 min-h-[44px] rounded-xl bg-[#0B2241] hover:bg-[#13325b] text-white text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-60"
             >
               {downloadingType === "png" ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
               ) : (
-                <ImageIcon className="w-3.5 h-3.5 text-[#FBBF24]" />
+                <ImageIcon className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
               )}
               <span>Download Image (PNG)</span>
             </button>
@@ -302,12 +328,12 @@ export default function TruckPosterCard({
               type="button"
               onClick={() => handleDownload("pdf")}
               disabled={downloadingType === "pdf"}
-              className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0B2241] text-xs font-black shadow-sm transition-all cursor-pointer disabled:opacity-60"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-3 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0B2241] text-xs font-black shadow-sm transition-all cursor-pointer disabled:opacity-60"
             >
               {downloadingType === "pdf" ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
               ) : (
-                <Printer className="w-3.5 h-3.5" />
+                <Printer className="w-3.5 h-3.5 shrink-0" />
               )}
               <span>Download Print PDF ({poster.stickerSize || "12x12"})</span>
             </button>
@@ -318,11 +344,11 @@ export default function TruckPosterCard({
               href={`/t/${poster.truckSlug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-blue-700 hover:text-blue-900 underline"
+              className="inline-flex items-center gap-1 font-bold text-blue-700 hover:text-blue-900 underline break-all"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Preview Your Live Scan Page (/t/{poster.truckSlug})</span>
-              <ExternalLink className="w-3 h-3" />
+              <FileText className="w-3.5 h-3.5 shrink-0" />
+              <span>Preview Live Scan Page (/t/{poster.truckSlug})</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
             </a>
 
             <button

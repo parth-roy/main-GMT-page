@@ -133,7 +133,7 @@ export default function TruckProfileQrPage() {
           canonical={`https://gomytruck.com/t/${truckSlug || ""}`}
           noIndex={true}
         />
-        <div className="min-h-[75vh] flex flex-col items-center justify-center p-6 bg-slate-50">
+        <div className="min-h-[80vh] flex flex-col items-center justify-center pt-24 pb-28 px-4 bg-slate-50 text-center">
           <Loader2 className="w-10 h-10 text-[#0B2241] animate-spin mb-3" />
           <p className="text-sm font-bold text-slate-700">
             Loading live truck details &amp; KYC verification...
@@ -152,8 +152,8 @@ export default function TruckProfileQrPage() {
           canonical={`https://gomytruck.com/t/${truckSlug || ""}`}
           noIndex={true}
         />
-        <div className="min-h-[75vh] flex items-center justify-center p-4 bg-slate-50">
-          <div className="max-w-md w-full bg-white rounded-3xl shadow-lg border border-slate-200 p-7 text-center space-y-4">
+        <div className="min-h-[80vh] flex items-start justify-center pt-24 sm:pt-28 pb-16 px-4 bg-slate-50">
+          <div className="max-w-md w-full bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-7 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
               <QrCode className="w-7 h-7" />
             </div>
@@ -194,20 +194,20 @@ export default function TruckProfileQrPage() {
         noIndex={true}
       />
 
-      <div className="min-h-screen bg-slate-50 py-6 sm:py-10 px-4">
+      <div className="min-h-screen bg-slate-50 pt-24 sm:pt-28 pb-16 sm:pb-20 px-3.5 sm:px-6">
         <div className="max-w-3xl mx-auto space-y-5">
           {/* Primary Truck Partner Profile Card */}
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
             {/* Dark Navy Brand Bar matching physical sticker */}
-            <div className="bg-[#0B2241] px-5 sm:px-7 py-5 text-white flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FBBF24] text-[#0B2241] mb-2">
+            <div className="bg-[#0B2241] px-4 sm:px-7 py-5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="min-w-0">
+                <span className="inline-flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FBBF24] text-[#0B2241] mb-2 max-w-full break-all leading-tight">
                   GoMyTruck Partner • {truck.truckCode}
                 </span>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase break-words leading-tight">
                   {truck.driverName}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-300 font-semibold mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-300 font-semibold mt-1 leading-snug">
                   {truck.vehicleLabel} • {truck.capacityLabel}
                 </p>
               </div>
@@ -243,28 +243,28 @@ export default function TruckProfileQrPage() {
             </div>
 
             {/* Key Specs Grid */}
-            <div className="p-5 sm:p-7 space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div className="p-4 sm:p-7 space-y-5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
                   <p className="text-[10px] font-bold uppercase text-slate-400">Home Base</p>
-                  <p className="text-xs sm:text-sm font-black text-slate-900 mt-0.5 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-                    <span className="truncate">{truck.city}</span>
+                  <p className="text-xs sm:text-sm font-black text-slate-900 mt-0.5 flex items-start gap-1 leading-snug">
+                    <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+                    <span className="break-words min-w-0">{truck.city}</span>
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
                   <p className="text-[10px] font-bold uppercase text-slate-400">Plate (Masked)</p>
-                  <p className="text-xs sm:text-sm font-mono font-black text-slate-900 mt-0.5">
+                  <p className="text-xs sm:text-sm font-mono font-black text-slate-900 mt-0.5 break-words">
                     {truck.maskedRegNumber}
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
                   <p className="text-[10px] font-bold uppercase text-slate-400">Permit Scope</p>
-                  <p className="text-xs sm:text-sm font-black text-slate-900 mt-0.5 truncate">
+                  <p className="text-xs sm:text-sm font-black text-slate-900 mt-0.5 break-words leading-snug">
                     {truck.permitLabel || "All India Permit"}
                   </p>
                 </div>
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 min-w-0">
                   <p className="text-[10px] font-bold uppercase text-slate-400">QR Scans</p>
                   <p className="text-xs sm:text-sm font-black text-slate-900 mt-0.5">
                     {truck.totalScans || 1} verified scan{(truck.totalScans || 1) === 1 ? "" : "s"}
@@ -335,14 +335,14 @@ export default function TruckProfileQrPage() {
                           Your Name *
                         </label>
                         <div className="relative">
-                          <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" />
+                          <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             required
                             placeholder="e.g. Suresh Gupta"
                             value={customerName}
                             onChange={(e) => setCustomerName(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                           />
                         </div>
                       </div>
@@ -352,7 +352,7 @@ export default function TruckProfileQrPage() {
                           Mobile Number (10 digits) *
                         </label>
                         <div className="relative">
-                          <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" />
+                          <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="tel"
                             required
@@ -360,7 +360,7 @@ export default function TruckProfileQrPage() {
                             placeholder="e.g. 9876543210"
                             value={customerPhone}
                             onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, ""))}
-                            className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                           />
                         </div>
                       </div>
@@ -370,13 +370,13 @@ export default function TruckProfileQrPage() {
                           Pickup Location
                         </label>
                         <div className="relative">
-                          <Navigation className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" />
+                          <Navigation className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             placeholder="e.g. Peenya, Bengaluru"
                             value={pickupLocation}
                             onChange={(e) => setPickupLocation(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                           />
                         </div>
                       </div>
@@ -386,13 +386,13 @@ export default function TruckProfileQrPage() {
                           Drop Location
                         </label>
                         <div className="relative">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" />
+                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             placeholder="e.g. Bhiwandi, Mumbai"
                             value={dropLocation}
                             onChange={(e) => setDropLocation(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                           />
                         </div>
                       </div>
@@ -404,13 +404,13 @@ export default function TruckProfileQrPage() {
                           Goods / Material Type
                         </label>
                         <div className="relative">
-                          <Package className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3" />
+                          <Package className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             placeholder="e.g. Industrial Machinery, FMCG"
                             value={goodsType}
                             onChange={(e) => setGoodsType(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                           />
                         </div>
                       </div>
@@ -424,7 +424,7 @@ export default function TruckProfileQrPage() {
                           placeholder="e.g. 4 Ton, urgent loading today"
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:outline-none focus:border-[#0B2241]"
+                          className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:border-[#0B2241]"
                         />
                       </div>
                     </div>
@@ -455,13 +455,13 @@ export default function TruckProfileQrPage() {
                 <button
                   type="button"
                   onClick={() => setShowPosterTools((v) => !v)}
-                  className="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-black text-slate-700 cursor-pointer"
+                  className="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2.5 text-left text-xs font-black text-slate-700 cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
-                    <QrCode className="w-4 h-4 text-[#0B2241]" />
+                  <span className="flex items-start sm:items-center gap-2 leading-snug">
+                    <QrCode className="w-4 h-4 text-[#0B2241] shrink-0 mt-0.5 sm:mt-0" />
                     <span>Are you {truck.driverName}? Download / Reprint Your QR Sticker</span>
                   </span>
-                  {showPosterTools ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  {showPosterTools ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
                 </button>
                 {showPosterTools && (
                   <div className="p-3 sm:p-4 bg-white">

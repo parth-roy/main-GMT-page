@@ -96,6 +96,8 @@ export default function App() {
   const location = useLocation()
 
   const isAgentRoute = location.pathname.startsWith('/agent')
+  const isTruckQrRoute = location.pathname.startsWith('/t/')
+  const hasMobileStickyBar = !isAgentRoute && !isTruckQrRoute && !location.pathname.startsWith('/driver-onboarding')
 
   // Global app install intercept event listener + first-visit engagement trigger
   useEffect(() => {
@@ -109,7 +111,7 @@ export default function App() {
     // Trigger on first visit to any page (desktop & mobile) after 2.5 seconds if not yet dismissed
     const alreadySeen = typeof window !== "undefined" && sessionStorage.getItem("gmt_app_intercept_dismissed")
     let timer = null
-    if (!alreadySeen && !isAgentRoute) {
+    if (!alreadySeen && !isAgentRoute && !isTruckQrRoute) {
       timer = setTimeout(() => {
         setAppDownloadTrack("customer")
         setIsAppDownloadOpen(true)
@@ -120,7 +122,7 @@ export default function App() {
       window.removeEventListener("open-app-modal", handleOpenAppModal)
       if (timer) clearTimeout(timer)
     }
-  }, [isAgentRoute])
+  }, [isAgentRoute, isTruckQrRoute])
 
   const handleOpenEstimate = () => {
     setAppDownloadTrack("customer")
@@ -163,7 +165,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col font-sans pb-20 md:pb-0">
+    <div className={`min-h-screen flex flex-col font-sans ${hasMobileStickyBar ? "pb-20 md:pb-0" : ""}`}>
       <RouteAnalytics />
       
       {!isAgentRoute && (
