@@ -245,6 +245,12 @@
   to = "/adilabad/:splat"
   status = 301
 
+# Dynamic Truck QR showcase pages (/t/<truckSlug>) must always serve SPA index.html (status 200)
+[[redirects]]
+  from = "/t/*"
+  to = "/index.html"
+  status = 200
+
 # Static-file shadowing serves prerendered routes first; unknown URLs return a real 404.
 [[redirects]]
   from = "/*"

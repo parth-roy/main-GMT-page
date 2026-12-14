@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Truck, UserCheck, Building2, HelpCircle, ArrowRight, Check, AlertCircle, Calendar } from 'lucide-react';
+import { X, Truck, UserCheck, Building2, HelpCircle, ArrowRight, ArrowLeft, Check, AlertCircle, Calendar, Loader2, Share2 } from 'lucide-react';
 import GooglePlacesSearchInput from './common/GooglePlacesSearchInput';
+import TruckPosterCard from './TruckPosterCard';
+import { VEHICLE_CATEGORIES, getVehicleLabel } from '../constants/vehicleOptions';
 import { lockScroll, unlockScroll } from '../utils/scrollLock';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'https://api.gomytruck.com/api/v1';
@@ -86,7 +88,11 @@ export default function WhatsAppIntentModal({ initialIntent = 'BOOK' }) {
   const [showTimingPromptModal, setShowTimingPromptModal] = useState(false);
   
   const [partnerCity, setPartnerCity] = useState('');
+  const [partnerVehicleType, setPartnerVehicleType] = useState('TATA_ACE');
   const [vehicleNumber, setVehicleNumber] = useState('');
+  const [partnerPosterData, setPartnerPosterData] = useState(null);
+  const [isGeneratingPoster, setIsGeneratingPoster] = useState(false);
+  const [posterError, setPosterError] = useState('');
 
   const [companyName, setCompanyName] = useState('');
   const [enterpriseCity, setEnterpriseCity] = useState('');
@@ -114,6 +120,9 @@ export default function WhatsAppIntentModal({ initialIntent = 'BOOK' }) {
   useEffect(() => {
     if (isOpen) {
       setErrors({});
+      setPartnerPosterData(null);
+      setPosterError('');
+      setIsGeneratingPoster(false);
     }
   }, [isOpen]);
 
@@ -170,6 +179,11 @@ Sent via GoMyTruck.com`
     }
 
     if (selectedIntent === 'PARTNER') {
+      const partnerVehicleLabel = getVehicleLabel(partnerVehicleType);
+      const poster = partnerPosterData?.poster;
+      const posterSection = poster
+        ? `\n\n🆔 *Truck ID:* ${poster.truckCode}\n🔗 *Direct Truck Booking Page:* ${poster.qrTargetUrl}\n📄 *Print-Ready Truck QR Sticker PDF (${poster.stickerSize || '12x12'}):* ${poster.downloadPdfUrl || poster.stickerPdfUrl}\n🖼️ *Poster Image (PNG):* ${poster.downloadPngUrl || poster.posterPngUrl}\n📌 _Note: You can download this QR poster/PDF and stick it on the back of your truck so anyone scanning can directly book your truck!_`
+        : '';
       return (
 `🚗 *DRIVER PARTNER REGISTRATION*
 
@@ -177,8 +191,8 @@ Sent via GoMyTruck.com`
 📞 Phone: ${phoneTag}
 📧 Email: ${emailTag}
 🏙️ City: ${partnerCity.trim() || '[City]'}
-🚛 Vehicle: ${vehicleType}
-🔢 Reg No: ${vehicleNumber.trim() || '[Reg No]'}
+🚛 Vehicle: ${partnerVehicleLabel}
+🔢 Reg No: ${vehicleNumber.trim() || '[Reg No]'}${posterSection}
 
 Sent via GoMyTruck.com`
       );
@@ -255,7 +269,7 @@ Sent via GoMyTruck.com`
       email: userEmail.trim(),
       pickupCity: selectedIntent === 'BOOK' ? pickupCity.trim() : undefined,
       dropCity: selectedIntent === 'BOOK' ? dropCity.trim() : undefined,
-      vehicleType: (selectedIntent === 'BOOK' || selectedIntent === 'PARTNER') ? vehicleType : undefined,
+      vehicleType: selectedIntent === 'BOOK' ? vehicleType : selectedIntent === 'PARTNER' ? getVehicleLabel(partnerVehicleType) : undefined,
       goodsType: (selectedIntent === 'BOOK' || selectedIntent === 'ENTERPRISE') ? goodsType.trim() : undefined,
       pickupTime: selectedIntent === 'BOOK' ? (timingLabel || 'Flexible / Not Specified') : undefined,
       city: selectedIntent === 'PARTNER' ? partnerCity.trim() : selectedIntent === 'ENTERPRISE' ? enterpriseCity.trim() : undefined,
@@ -274,8 +288,44 @@ Sent via GoMyTruck.com`
     }).catch(() => {});
   };
 
-  // ── Open WhatsApp ───────────────────────────────────────────────────────────
-  const handleOpenWhatsApp = (overrideTiming) => {
+  // ── Open WhatsApp / Partner Poster Step ─────────────────────────────────────
+  const proceedToWhatsAppChat = (overrideTiming) => {
+    const effectiveTiming = typeof overrideTiming === 'string' ? overrideTiming : null;
+    sendToSheet(effectiveTiming);
+    const text = getWhatsAppMessage(effectiveTiming);
+    const url  = `https://wa.me/919331488999?text=${encodeURIComponent(text)}`;
+    if (typeof window !== 'undefined') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    onClose();
+  };
+
+  const handleSharePdfWithWhatsApp = async () => {
+    const poster = partnerPosterData?.poster;
+    const pdfUrl = poster?.downloadPdfUrl || poster?.stickerPdfUrl;
+    if (!pdfUrl) return;
+    try {
+      const res = await fetch(pdfUrl, { mode: 'cors' });
+      const blob = await res.blob();
+      const file = new File([blob], `GoMyTruck-${poster.truckSlug}-Sticker.pdf`, {
+        type: 'application/pdf',
+      });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: `GoMyTruck Truck QR Sticker (${poster.truckCode})`,
+          text: getWhatsAppMessage(),
+        });
+        sendToSheet(null);
+        return;
+      }
+    } catch {
+      // Fallback to standard WhatsApp chat link with attached PDF URL
+    }
+    proceedToWhatsAppChat();
+  };
+
+  const handleOpenWhatsApp = async (overrideTiming) => {
     const effectiveTiming = typeof overrideTiming === 'string' ? overrideTiming : null;
     const newErrors = validate();
     if (Object.keys(newErrors).length > 0) {
@@ -291,13 +341,37 @@ Sent via GoMyTruck.com`
       return;
     }
 
-    sendToSheet(effectiveTiming);
-    const text = getWhatsAppMessage(effectiveTiming);
-    const url  = `https://wa.me/919331488999?text=${encodeURIComponent(text)}`;
-    if (typeof window !== 'undefined') {
-      window.open(url, '_blank', 'noopener,noreferrer');
+    // If PARTNER intent and poster not generated yet, generate poster & show confirmation modal step first
+    if (selectedIntent === 'PARTNER' && !partnerPosterData?.poster) {
+      setIsGeneratingPoster(true);
+      setPosterError('');
+      try {
+        const res = await fetch(`${API_BASE}/trucks/whatsapp-partner-poster`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: userName.trim(),
+            phone: userPhone.replace(/\s/g, ''),
+            email: userEmail.trim(),
+            city: partnerCity.trim(),
+            vehicleType: partnerVehicleType,
+            vehicleNumber: vehicleNumber.trim(),
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success || !json.data?.poster) {
+          throw new Error(json.message || 'Could not generate poster right now');
+        }
+        setPartnerPosterData(json.data);
+      } catch (err) {
+        setPosterError(err.message || 'Could not generate Truck QR poster. You can still continue to WhatsApp.');
+      } finally {
+        setIsGeneratingPoster(false);
+      }
+      return;
     }
-    onClose();
+
+    proceedToWhatsAppChat(effectiveTiming);
   };
 
   const handleConfirmImmediate = () => {
@@ -365,7 +439,58 @@ Sent via GoMyTruck.com`
         </div>
 
         {/* Scrollable Content */}
+        {selectedIntent === 'PARTNER' && partnerPosterData?.poster ? (
+          <div className="overflow-y-auto p-4 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setPartnerPosterData(null)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer"
+              >
+                <ArrowLeft size={14} /> Edit Details
+              </button>
+              <span className="text-[11px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                Step 2 of 2: Download &amp; Send on WhatsApp
+              </span>
+            </div>
+
+            <TruckPosterCard
+              poster={partnerPosterData.poster}
+              guidance={partnerPosterData.guidance}
+              city={partnerCity.trim()}
+              compact
+            />
+
+            {/* Updated Live Message Preview with PDF link + Note */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  WhatsApp Message (With Your QR PDF Link &amp; Note):
+                </span>
+              </div>
+              <div className="p-3 rounded-2xl bg-[#EFEAE2] border border-slate-200/80 shadow-inner">
+                <div className="bg-[#E7FFDB] text-slate-900 text-xs font-sans leading-relaxed p-3 rounded-2xl rounded-tr-xs shadow-xs border border-emerald-200/60 whitespace-pre-line">
+                  {getWhatsAppMessage()}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="overflow-y-auto p-4 sm:p-6 space-y-5">
+
+          {posterError && (
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800 flex items-center justify-between gap-2">
+              <span>{posterError}</span>
+              <button
+                type="button"
+                onClick={() => proceedToWhatsAppChat()}
+                className="underline font-black text-amber-900 shrink-0 cursor-pointer"
+              >
+                Continue anyway
+              </button>
+            </div>
+          )}
 
           {/* ── REQUIRED FIELDS ─────────────────────────────────────────── */}
           <div ref={nameRef} className="bg-red-50/60 border border-red-200/70 rounded-2xl p-3.5 sm:p-4 space-y-3">
@@ -510,9 +635,17 @@ Sent via GoMyTruck.com`
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <Field label="Vehicle Type">
-                    <select value={vehicleType} onChange={(e) => setVehicleType(e.target.value)}
+                    <select value={partnerVehicleType} onChange={(e) => setPartnerVehicleType(e.target.value)}
                       className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-orange-500 cursor-pointer">
-                      {vehicleOptions.map(opt => <option key={opt}>{opt}</option>)}
+                      {VEHICLE_CATEGORIES.map(group => (
+                        <optgroup key={group.category} label={group.category}>
+                          {group.options.map(opt => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}{opt.capacity ? ` (${opt.capacity})` : ''}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
                     </select>
                   </Field>
                   <Field label="Goods Type">
@@ -601,9 +734,17 @@ Sent via GoMyTruck.com`
                       className={`w-full bg-white border ${errors.partnerCity ? 'border-red-400' : 'border-slate-200'} rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-orange-500`} />
                   </Field>
                   <Field label="Vehicle Type">
-                    <select value={vehicleType} onChange={(e) => setVehicleType(e.target.value)}
+                    <select value={partnerVehicleType} onChange={(e) => setPartnerVehicleType(e.target.value)}
                       className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-orange-500 cursor-pointer">
-                      {vehicleOptions.map(opt => <option key={opt}>{opt}</option>)}
+                      {VEHICLE_CATEGORIES.map(group => (
+                        <optgroup key={group.category} label={group.category}>
+                          {group.options.map(opt => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}{opt.capacity ? ` (${opt.capacity})` : ''}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
                     </select>
                   </Field>
                 </div>
@@ -681,20 +822,57 @@ Sent via GoMyTruck.com`
           </div>
 
         </div>
+        )}
 
         {/* Modal Footer */}
         <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-col gap-2 shrink-0">
+          {selectedIntent === 'PARTNER' && partnerPosterData?.poster ? (
+            <div className="flex flex-col sm:flex-row gap-2">
+              <button
+                type="button"
+                onClick={() => proceedToWhatsAppChat()}
+                className="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-sm sm:text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.01] active:scale-98 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.66-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                <span>Direct WhatsApp Chat</span>
+                <ArrowRight size={18} />
+              </button>
+              {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+                <button
+                  type="button"
+                  onClick={handleSharePdfWithWhatsApp}
+                  className="bg-[#0B2241] hover:bg-[#14335e] text-[#FBBF24] font-black text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Share2 size={16} />
+                  <span>Share PDF File</span>
+                </button>
+              )}
+            </div>
+          ) : (
           <button
             type="button"
+            disabled={isGeneratingPoster}
             onClick={() => handleOpenWhatsApp()}
-            className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-sm sm:text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.01] active:scale-98 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+            className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-sm sm:text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.01] active:scale-98 transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.66-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-            </svg>
-            <span>Open WhatsApp Chat</span>
-            <ArrowRight size={18} />
+            {isGeneratingPoster ? (
+              <>
+                <Loader2 size={18} className="animate-spin" />
+                <span>Generating Your Truck QR Poster...</span>
+              </>
+            ) : (
+              <>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.66-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                <span>{selectedIntent === 'PARTNER' ? 'Generate QR Poster & Open WhatsApp' : 'Open WhatsApp Chat'}</span>
+                <ArrowRight size={18} />
+              </>
+            )}
           </button>
+          )}
 
           <div className="flex items-center justify-center gap-2 text-[11px] font-semibold text-slate-500 text-center">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

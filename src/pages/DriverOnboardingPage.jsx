@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import SEOHead from "../seo/SEOHead";
 import LocationPicker from "../components/LocationPicker";
+import TruckPosterCard from "../components/TruckPosterCard";
 import { VEHICLE_CATEGORIES, getVehicleLabel } from "../constants/vehicleOptions";
 import { APP_URLS } from "../constants/appUrls";
 
@@ -546,7 +547,7 @@ export default function DriverOnboardingPage() {
   if (status === "success") {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
-        <div className="bg-white max-w-lg w-full rounded-3xl shadow-2xl p-6 sm:p-9 text-center border-t-8 border-emerald-500 animate-in zoom-in-95 duration-300 relative overflow-hidden">
+        <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl p-6 sm:p-9 text-center border-t-8 border-emerald-500 animate-in zoom-in-95 duration-300 relative overflow-hidden">
           {/* Subtle glowing blob */}
           <div className="absolute top-0 right-0 -mr-12 -mt-12 w-40 h-40 bg-emerald-100 rounded-full blur-2xl pointer-events-none" />
 
@@ -566,6 +567,18 @@ export default function DriverOnboardingPage() {
           <p className="text-sm text-slate-600 mb-5">
             Thank you, <strong>{formData.name}</strong>! Your driver onboarding details and documents have been successfully collected by our admin team.
           </p>
+
+          {/* Dynamic Truck QR Poster + Print Sticker Card */}
+          {successData?.truckPoster && (
+            <div className="mb-5">
+              <TruckPosterCard
+                poster={successData.truckPoster}
+                guidance={successData.posterGuidance}
+                city={formData.city || givenLocation?.district || ""}
+                state={formData.state || givenLocation?.state || ""}
+              />
+            </div>
+          )}
 
           {/* 12-24 Hours Admin Review Box */}
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-left mb-5 space-y-1.5">

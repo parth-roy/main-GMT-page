@@ -68,6 +68,7 @@ const DriverLoadHubPage = lazy(() => import("./pages/DriverLoadHubPage"))
 const CargoReturnLoadPage = lazy(() => import("./pages/CargoReturnLoadPage"))
 const TransportAgentCityPage = lazy(() => import("./pages/TransportAgentCityPage"))
 const AssistedTruckBookingPage = lazy(() => import("./pages/AssistedTruckBookingPage"))
+const TruckProfileQrPage = lazy(() => import("./pages/TruckProfileQrPage"))
 
 const AgentLoadsPage = lazy(() => import("./pages/agent/AgentLoadsPage"))
 const AgentPostPage = lazy(() => import("./pages/agent/AgentPostPage"))
@@ -406,6 +407,9 @@ export default function App() {
             <Route path="/fleet-attachment-bonus" element={<Navigate to="/fleet-partner-registration" replace />} />
             <Route path="/enterprise-dispatch" element={<EnterpriseDMPPage />} />
             <Route path="/ev-fleet-solutions" element={<EVFleetSaaSPage />} />
+
+            {/* DYNAMIC TRUCK QR PROFILE SHOWCASE PAGE */}
+            <Route path="/t/:truckSlug" element={<TruckProfileQrPage />} />
 
             {/* PROGRAMMATIC SEO & GEO TEMPLATE ROUTES */}
             <Route path="/:city/truck-booking/:vehicle" element={<CityVehiclePage />} />
